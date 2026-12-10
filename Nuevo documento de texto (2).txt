@@ -1,41 +1,42 @@
+# NodeBuster: documento de diseño
+
 El objetivo de este documento de texto es planear de una vez por todas todos los sucesos del juego, mejoras, mecanicas, rutas, mejoras y todo lo demas.
-
-
-
 
 Este es un juego nodebuster, Debemos acabar con enemigos en pantalla para obtener dinero, comprar mejoras y avanzar en la historia.
 
-[1/3]
+---
+
+## Historia
+
+**[1/3]**
 En el viejo oeste, existe un lugar llamado "gold west" un pueblo donde se dice que la gente encuentra fortuna.
 Jhon gold termina llegando a este lugar, pero en lugar de fortuna se encuentra con caos, una ciudad destruida y repleta de naves espaciales en el cielo (ufos)
 Algunas naves se acercan a Jhon por lo que el decide abrir fuego. Luego de acabar con varios y hacer que se larguen del pueblo,
 una chica llamada Lucy se acerca a el, lo alaga por encargarse del problema, le comenta que vuelven cada noche para llevarse ganado y huevadas asi, no se
-y de como el sheriff anterior renuncio y se largo de alli. 
+y de como el sheriff anterior renuncio y se largo de alli.
 
 El presidente del banco se entera de lo que pasa, alaga a jhon y le dice que es vino buscando dinero, el estara encantado de pagarle si se hace cargo del problema
 Jhon acepta y da comienzo a la aventura.
 
-Jhon se encarga de limpiar los cielos cada noche, obtiene dinero por cada nave que derriba. 
-
+Jhon se encarga de limpiar los cielos cada noche, obtiene dinero por cada nave que derriba.
 
 los dias transcurre de forma normal, Jhon despeja los cielos y obtiene su dinero, al septimo dia se topa con una nave bastante particular.
 
 Esta nave brilla con un efecto arcoiris, al derrotarla, algo cae de ella, una nave espacial muy pequeña, de color gris.
-Ella obedece todo lo que Jhon le pida. Si le dice sube, sube, si le dice baja, baja. 
+Ella obedece todo lo que Jhon le pida. Si le dice sube, sube, si le dice baja, baja.
 Entonces a jhon le pone "Bobby" de nombre, y al jugador se le presentan dos opciones de dialogo
 
--Ayudame a proteger esta ciudad
--Ayudame a ... (algo que se malentienda)
+- Ayudame a proteger esta ciudad
+- Ayudame a ... (algo que se malentienda)
 
 Luego de esto Jhon es ascendido a sheriff por el alcalde, y empieza a percibir un pequeño pago extra cada dia.
 
-[2/3]
+**[2/3]**
 Las noches siguientes son algo mas dificiles, lucy menciona que ha sido asi desde que obtuvimos a bobby. Nuevas naves espaciales aparecen.
 
-Dependiendo de nuestra eleccion, bobby adquiere una rama de habilidades muy utiles para ayudarnos.
+Dependiendo de nuestra eleccion, bobby adquiere una rama de habilidades muy utiles para ayudarnos. Cada rama tiene 5 habilidades (por definir).
 
-[3/3]
-
+**[3/3]**
 El tiempo pasa y las hordas crecen continuamente, bobby tambien lo hace, hasta que un momento desaparecen las naves durante 2 o 3 noches seguidas
 En ese tiempo, Bobby nos va queriendo decir algo, como "peligro" erroneamente. 
 Las naves espaciales estuvieron preparando una super invacion
@@ -45,11 +46,12 @@ Al acabar con el, si seleccionamos proteger la ciudad, bobby usa todo su poder p
 Parece que es un final triste, pero al final bobby vuelve y todos son felices
 
 Por el otro lado, si seleccionamos [......] Bobby se fusiona con el jefe final y tenemos que acabar con el, cuando le ganamos, bobby explota y destruye el UI
-dejandonos sin nada, en ese momento aparece un bobby chiquitito como cuando lo encontramos, y este carga una super explosion que acaba con todos. 
+dejandonos sin nada, en ese momento aparece un bobby chiquitito como cuando lo encontramos, y este carga una super explosion que acaba con todos.
 Si no le ganamos, entonces bobby simplente bobby acaba con todos con la misma explosion
 
+---
 
-[Jugabilidad]
+## Jugabilidad
 
 El juego se compone de dos escenas claves: La tienda y el stage.
 
@@ -62,39 +64,79 @@ El stage se compone de 2 elementos: una seccion oscura inferior con detalles del
 Al estar en partida, los enemigos que mueren, sueltan particulas que rellenan la barra. Su progreso se mantiene entre partidas.
 
 Cuando una partida se termina, se hace un recuento de los enemigos que mato, y se obtiene dinero a partir de eso.
+
+```
 [] x 5                       [] x 5
 [] x 13        --------->    [] x 13
 [] x 248                     [] x 248
 -------                      --------
 $     0                      $  215458
+```
 
 Esta barra dictamina el avance de la historia con cinematicas, dialogos, desbloqueos, etc.
 
-[Mecanicas]
+---
 
-Para el jugador y los enemigos trabajamos de la siguiente forma:
+## Mecanicas
+
+Para el los enemigos y el jugador trabajamos de la siguiente forma:
 
 Los enemigos cuentan con 3 esferas debajo de ellos, que representan sus puntos de vida. Son necesarios 4 disparos para acabar con uno.
 Adicionalmente, pueden tener distintas fases, un enemigo de endgame podria tener 6 fases, por lo que su vida efectiva seria de 24 puntos.
 
-No todos los enemigos tienen las mismas fases ni las misma cantida de puntos de vida.
+No todos los enemigos tienen las mismas fases ni las misma cantida de puntos de vida. Algunos enemigos son especiales.
 
-- como funciona el jugador
+El jugador cuenta con una pistola y 6 balas, con un cargador infinito. Puede disparar de a una, o disparar todas en una rafaga, pero consu debido coste.
+Mas adelante podra desbloquear "bombas" con efectos especiales.
 
-- mecanicas que pueden ser añadidas a futuro
+---
 
-- todas las mejoras
+## Mejoras
 
+**Jugador:**
+- Daño 1-2-3
+- recarga 10-25-45
+- recarga completa 10-20-30
+- prob critico 15-35-50
+- daño critico x3 - x4
+- radio del disparo (aumenta el radio del circulo de disparo, forma de aumentarlo por definir)
 
+unas cuantas mas serian buena idea
 
+**UFOS:**
+- puntos de vida -> 1-2-3 donde 3 significa maxima capacidad.
+- fases -> 1-2-3 por ahora 3 es la maxima capacidad.
+- experiencia -> x2 -> x3 -> x4 hasta donde sea necesario
+- spawn en grupo, (aparecen varios casi que pegados, con la misma direccion y velocidad)
 
+---
 
+## Tipos de UFOS
 
+- Enano veloz, tiene 1 un punto de vida, cruza la pantalla, no rebota en los bordes. Da recompensa extra.
+- Gordo lento, tiene 5 puntos de vida, se comporta como uno normal, es mas grande y suelta mucha mas experiencia. Da recompensa extra.
+- normal explosivo, al morir hace una pulsacion que hace daño en area
+- normal blackhole, al morir crea una una zona que atrae enemigos durante 1-2 segundos
+- Enemigo que huye de la mira
+- Enemigo que se divide al morir
+- Normal arcoiris, matarla desencadena un evento aleatorio
 
+**Eventos del arcoiris, candidatos:**
+- lluvia de estrellas (caen y explotan en la pantalla)
+- gold rush, todos se convirten en dorados con un punto de vida
+- unidentified fantastic object, basicamente lo mismo que en touhou, chupa experiencia y la devuelve multiplicada, suma una bomba y da mucho dinero al final
+- TNT-TNT-TNT, Todos se transforman en rojos explosivos.
 
+---
 
+## Jefes (mecanicas a futuro)
 
+Se completa la barra de progreso designada, hay una pequeña animacion que anuncia la llegada del jefe.
+Si se completa la barra de progreso en medio de la RUN, se reinicia el tiempo y debe derrotarse al jefe. Luego de derrotarlo se termina la run y ya.
 
+Si el jugador no puede vencer al jefe, entonces empieza una ronda de 30sg y al finalizar aparece el jefe, asi puede farmear y no se estanca.
 
+Entonces comienza la pelea, y el tema es sencillo.
+Los jefes tienen mucha vida y se protegen por rayos que emiten "guardaespaldas" naves que generan un escudo al jefe, primero acaba con ellos.
 
-Los ufos tienen 5 colores y 3 luces debajo de elllos. 
+Por ejemplo, el primer jefe deberia tener 2 guardaespaldas y el ultimo deberia tener muchisimos mas. de ese modo podemos inflar su vida
