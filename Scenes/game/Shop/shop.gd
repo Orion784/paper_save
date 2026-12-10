@@ -33,3 +33,8 @@ func _on_button_ready() -> void:
 func refresh_money() -> void:
 	$ShopCanvas/Label.text = str(data.money).pad_zeros(3)
 	pass # Replace with function body.
+
+
+func _on_button_back() -> void:
+	state_change.emit(Enums.GameState.MAIN)
+	pass # Replace with function body.

@@ -41,6 +41,7 @@
 [ext_resource type="FontFile" uid="uid://b7633adwlstvg" path="res://Assets/misc/upheavtt.ttf" id="31_2700v"]
 [ext_resource type="Texture2D" uid="uid://cqv4ndv4u87yw" path="res://Assets/moneda_dorada_32x32.png" id="31_rmb0i"]
 [ext_resource type="Texture2D" uid="uid://dgcdiu7aw842j" path="res://Assets/misc/bala.png" id="32_2700v"]
+[ext_resource type="Script" uid="uid://61cr6jvviiyx" path="res://Scenes/game/Stage/Canvas/stage_progress_bar.gd" id="38_dlowu"]
 [ext_resource type="AudioStream" uid="uid://d1cjlbw37cx8u" path="res://Assets/sound effects/SaturdayNight.wav" id="40_gnbld"]
 [ext_resource type="Texture2D" uid="uid://c6p5c72x5yebt" path="res://Assets/cursor_paper_32.png" id="41_k5vhh"]
 [ext_resource type="Script" uid="uid://djwoi1h5r5vxx" path="res://Scenes/game/MOUSE TEMPORAL BORRAR.gd" id="42_vewj5"]
@@ -110,6 +111,12 @@ random_pitch = 1.0263338
 streams_count = 1
 stream_0/stream = ExtResource("30_5a7di")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_dlowu"]
+bg_color = Color(0, 0, 0, 0.42745098)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8demq"]
+bg_color = Color(0.7283897, 0.49940258, 0.7899636, 1)
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_006r0"]
 shader = ExtResource("11_kw6cb")
 shader_parameter/mask_texture = ExtResource("13_hxkax")
@@ -171,6 +178,7 @@ script = ExtResource("5_rmb0i")
 data = NodePath("../Data")
 
 [node name="MenuCanvas" type="CanvasLayer" parent="MainMenu" unique_id=1177897169]
+visible = false
 
 [node name="Control" type="Control" parent="MainMenu/MenuCanvas" unique_id=1940642793]
 layout_mode = 3
@@ -335,6 +343,16 @@ text = "Ready"
 icon = ExtResource("18_68wwg")
 container = NodePath("..")
 
+[node name="Back" parent="Shop/ShopCanvas/Control" unique_id=672017722 node_paths=PackedStringArray("container") instance=ExtResource("5_hy3pq")]
+layout_mode = 1
+offset_left = 445.0
+offset_top = -332.0
+offset_right = 610.0
+offset_bottom = -267.0
+text = "Back"
+icon = ExtResource("18_68wwg")
+container = NodePath("../VBoxContainer")
+
 [node name="Label" type="Label" parent="Shop/ShopCanvas" unique_id=294075340]
 offset_left = 35.0
 offset_top = 45.0
@@ -350,6 +368,7 @@ data = ExtResource("11_rmb0i")
 
 [node name="Background" type="CanvasLayer" parent="Stage" unique_id=652184466]
 layer = -1
+visible = false
 
 [node name="TextureRect2" type="TextureRect" parent="Stage/Background" unique_id=1696225674]
 modulate = Color(0, 0, 0, 1)
@@ -447,6 +466,7 @@ color = Color(1, 0.93333334, 0, 1)
 stream = SubResource("AudioStreamRandomizer_2a0ah")
 
 [node name="StageCanvas" type="CanvasLayer" parent="Stage" unique_id=1125312283 node_paths=PackedStringArray("time_label", "progress_bar", "menu", "menu_shade", "menu_button", "ui_chamber")]
+visible = false
 script = ExtResource("30_dlowu")
 time_label = NodePath("Control/TimeLabel")
 progress_bar = NodePath("Control/StageProgressBar")
@@ -462,16 +482,6 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-
-[node name="MoneyLabel" type="Label" parent="Stage/StageCanvas/Control" unique_id=2127687350]
-layout_mode = 0
-offset_left = 64.0
-offset_top = 87.0
-offset_right = 307.0
-offset_bottom = 120.0
-theme_override_fonts/font = ExtResource("31_2700v")
-theme_override_font_sizes/font_size = 35
-text = "poronga roja"
 
 [node name="TimeLabel" type="Label" parent="Stage/StageCanvas/Control" unique_id=324129299]
 layout_mode = 0
@@ -527,18 +537,6 @@ layout_mode = 2
 texture = ExtResource("32_2700v")
 expand_mode = 2
 
-[node name="StageProgressBar" type="ProgressBar" parent="Stage/StageCanvas/Control" unique_id=375365708]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -102.0
-offset_right = 102.0
-offset_bottom = 59.0
-grow_horizontal = 2
-max_value = 10.0
-allow_greater = true
-
 [node name="MenuShade" type="TextureRect" parent="Stage/StageCanvas/Control" unique_id=1578396438]
 visible = false
 modulate = Color(0, 0, 0, 0.5882353)
@@ -555,6 +553,35 @@ grow_vertical = 2
 mouse_filter = 0
 texture = ExtResource("19_btxna")
 
+[node name="MoneyLabel" type="Label" parent="Stage/StageCanvas/Control" unique_id=2127687350]
+layout_mode = 0
+offset_left = 517.0
+offset_top = 99.0
+offset_right = 760.0
+offset_bottom = 204.0
+theme_override_fonts/font = ExtResource("31_2700v")
+theme_override_font_sizes/font_size = 35
+text = "0
+
+"
+horizontal_alignment = 1
+
+[node name="StageProgressBar" type="ProgressBar" parent="Stage/StageCanvas/Control" unique_id=375365708]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -102.0
+offset_right = 102.0
+offset_bottom = 59.0
+grow_horizontal = 2
+theme_override_styles/background = SubResource("StyleBoxFlat_dlowu")
+theme_override_styles/fill = SubResource("StyleBoxFlat_8demq")
+max_value = 10.0
+value = 5.0
+allow_greater = true
+script = ExtResource("38_dlowu")
+
 [node name="MenuButton" parent="Stage/StageCanvas/Control" unique_id=915991918 instance=ExtResource("5_hy3pq")]
 layout_mode = 1
 offset_left = 462.0
@@ -565,7 +592,6 @@ text = "| |"
 icon = ExtResource("18_68wwg")
 
 [node name="Menu" type="TextureRect" parent="Stage/StageCanvas/Control" unique_id=394418137]
-visible = false
 layout_mode = 0
 offset_left = 452.0
 offset_top = 163.0
@@ -574,16 +600,28 @@ offset_bottom = 545.0
 texture = ExtResource("9_27ybv")
 expand_mode = 1
 
-[node name="CustomButton2" parent="Stage/StageCanvas/Control/Menu" unique_id=904309247 instance=ExtResource("5_hy3pq")]
+[node name="Resume" parent="Stage/StageCanvas/Control/Menu" unique_id=2107266771 instance=ExtResource("5_hy3pq")]
 layout_mode = 1
 offset_left = -75.5
 offset_top = -108.0
 offset_right = 89.5
 offset_bottom = -43.0
-text = "retry"
+text = "Resume
+"
 icon = ExtResource("18_68wwg")
 
-[node name="CustomButton" parent="Stage/StageCanvas/Control/Menu" unique_id=343202504 instance=ExtResource("5_hy3pq")]
+[node name="Play" parent="Stage/StageCanvas/Control/Menu" unique_id=904309247 instance=ExtResource("5_hy3pq")]
+visible = false
+layout_mode = 1
+offset_left = -75.5
+offset_top = -108.0
+offset_right = 89.5
+offset_bottom = -43.0
+text = "Play
+"
+icon = ExtResource("18_68wwg")
+
+[node name="Shop" parent="Stage/StageCanvas/Control/Menu" unique_id=343202504 instance=ExtResource("5_hy3pq")]
 layout_mode = 1
 offset_left = -79.5
 offset_top = 41.0
@@ -651,6 +689,7 @@ mouse_filter = 2
 [connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers/Sticker" to="Shop" method="refresh_money"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/Arrow2" to="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets" method="move_behind"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/VBoxContainer/Ready" to="Shop" method="_on_button_ready"]
+[connection signal="pressed" from="Shop/ShopCanvas/Control/Back" to="Shop" method="_on_button_back"]
 [connection signal="state_change" from="Stage" to="." method="state_transition"]
 [connection signal="timeout" from="Stage/Timer" to="Stage" method="_on_timer_timeout"]
 [connection signal="ammo_reset" from="Stage/Player" to="Stage" method="ammo_reset"]
@@ -658,6 +697,7 @@ mouse_filter = 2
 [connection signal="experience_gained" from="Stage/EntityManager" to="Stage" method="experience_gained"]
 [connection signal="pause" from="Stage/StageCanvas" to="Stage" method="_on_pause"]
 [connection signal="button_down" from="Stage/StageCanvas/Control/MenuButton" to="Stage/StageCanvas" method="_on_menu_button"]
-[connection signal="button_down" from="Stage/StageCanvas/Control/Menu/CustomButton2" to="Stage" method="on_button_retry"]
-[connection signal="pressed" from="Stage/StageCanvas/Control/Menu/CustomButton" to="Stage" method="on_button_shop"]
+[connection signal="pressed" from="Stage/StageCanvas/Control/Menu/Resume" to="Stage/StageCanvas" method="_on_menu_button"]
+[connection signal="pressed" from="Stage/StageCanvas/Control/Menu/Play" to="Stage" method="on_button_retry"]
+[connection signal="pressed" from="Stage/StageCanvas/Control/Menu/Shop" to="Stage" method="on_button_shop"]
 [connection signal="finished" from="MainTheme" to="." method="_on_main_theme_finished"]

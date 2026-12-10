@@ -6,7 +6,6 @@ extends CanvasLayer
 @export var menu_shade : TextureRect
 @export var menu_button : CustomButton
 @export var ui_chamber : Array[TextureRect]
-var label_money = 0
 
 func hide_ammo() -> void:
 	for i in ui_chamber:
@@ -45,6 +44,9 @@ func show_time_left(_delta) -> void :
 func time_out() -> void:
 	menu.visible = true
 	menu_shade.visible = true
+	$Control/Menu/Play.visible = true
+	$Control/Menu/Resume.visible = false
+	$Control/MoneyLabel.visible = true
 
 func _on_menu_button() -> void:
 	if time_left > 0:
@@ -61,6 +63,9 @@ func init() -> void:
 	menu.visible = false
 	menu_shade.visible = false
 	progress_bar.value = 0
+	$Control/Menu/Play.visible = false
+	$Control/Menu/Resume.visible = true
+	$Control/MoneyLabel.visible = false
 	pass
 
 func dispose() -> void:
@@ -72,13 +77,15 @@ func dispose() -> void:
 	menu_shade.visible = false
 	pass
 
-func update_money(money) -> void:
-	if label_money < money:
-		label_money += 3
-	if label_money > money:
-		label_money -= 3
-	$Control/MoneyLabel.text = str(label_money).pad_zeros(3)
-	pass
+func drain_stage_bar(money) -> int:
+	var tween = create_tween()
+	var value = $Control/StageProgressBar.value
+	var final_money = money + (value * 40)
+	tween.tween_property($Control/StageProgressBar, "value", 0, 2.0)
+	await tween.finished
+	$Control/MoneyLabel.text = str(int(final_money))
+	return final_money
+
 
 func update_time_label(amount) -> void:
 	time_left = amount

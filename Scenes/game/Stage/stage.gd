@@ -12,12 +12,11 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	$StageCanvas.update_time_label($Timer.time_left)
-	$StageCanvas.update_money(data.money)
 	pass
 
 func init():
 	$EntityManager.initial_spawn()
-	$Timer.start(31)
+	$Timer.start(10)
 	visible = true
 	$Background.visible = true
 	$StageCanvas.init()
@@ -27,7 +26,6 @@ func init():
 	$Player.reset_ammo()
 	$"../CanvasLayer/Sprite2D".visible = false
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
-	pass
 
 func dispose():
 	$Background.visible = false
@@ -46,7 +44,7 @@ func on_button_shop() -> void:
 	state_change.emit(Enums.GameState.SHOP)
 	pass
 
-func shoot_fired(center:Vector2, radius : float, damage: float, ammo: int) -> void:
+func shoot_fired(center:Vector2, radius : float, damage: float, ammo:int) -> void:
 	$EntityManager.apply_shoot(center,radius,damage)
 	$StageCanvas.hide_ammo()
 	#le decimos a stagecanvas que disminuya el [chamber]
@@ -67,6 +65,7 @@ func _on_timer_timeout() -> void:
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 	
+	data.money = await $StageCanvas.drain_stage_bar(data.money)
 	pass # Replace with function body.
 
 func _on_pause() -> void:
