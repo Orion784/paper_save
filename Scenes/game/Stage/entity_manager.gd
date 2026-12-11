@@ -38,6 +38,9 @@ var positions: PackedVector2Array
 var velocities: PackedVector2Array
 var health: PackedInt32Array
 var experience: PackedFloat32Array
+var size: PackedFloat32Array
+var movements: Array
+var colors: Array[String]
 #Datos de animación
 var phases: PackedFloat32Array
 var pendulum_boosts: PackedFloat32Array  # nuevo: velocidad extra del péndulo tras un golpe
@@ -54,22 +57,30 @@ func _ready() -> void:
 	init_pool()
 	setup_multimesh()
 
-func spawn_ufo(spawn_position: Vector2) -> bool:
+func spawn_ufo(ufo:Dictionary) -> bool:
 	#Si los ufos actuales son mayores a la cantidad maxima,
 	#entonces no se hace nada
 	if active_count >= stats.MAX_UFOS:
 		return false
+	
+	
 	var i: int = active_count # i = instancia en el ultimo espacio disponible
-	positions[i] = spawn_position
-	velocities[i] = Vector2.from_angle(randf() * TAU) * stats.UFO_SPEED * Enums.rand_float(1.0, 1.5)#TAU = 2PI
+	
+	
+	positions[i] = get_position(ufo["initial_position"])
+	velocities[i] = Vector2.from_angle(randf() * TAU) * ufo["velocity"] * Enums.rand_float(1.0, 1.5)#TAU = 2PI
 	phases[i] = randf() * TAU
 	pendulum_boosts[i] = 0.0
-	health[i] = stats.UFO_HEALTH
+	health[i] = ufo["hp"]
 	flash_timers[i] = 0.0
 	death_timers[i] = DEATH_TIME
 	birth_timers[i] = BIRTH_TIME
 	bounce_timers[i] = 0.0        # NUEVO
 	stun_timers[i] = BIRTH_TIME   # quieto y vibrando mientras nace
+	size[i] = ufo["size"]
+	experience[i] = ufo["experience"]
+	movements[i] = ufo["movement"]
+	colors[i] = ufo["color"]
 	#Una vez inicializado, entonces aumentamos el conteo a uno
 	active_count += 1
 	return true
@@ -86,6 +97,8 @@ func _process(delta: float) -> void:
 		update_spawns(delta)
 	sync_multimesh()
 
+func get_position(cosa : String) -> Vector2:
+	return (inner.position + Vector2(randf(), randf()) * inner.size)
 
 
 
@@ -96,7 +109,10 @@ func init_pool() -> bool:
 	phases.resize(stats.MAX_UFOS)
 	pendulum_boosts.resize(stats.MAX_UFOS)
 	health.resize(stats.MAX_UFOS)
-	experience.resize(stats.MAX_UFOS	)
+	experience.resize(stats.MAX_UFOS)
+	size.resize(stats.MAX_UFOS)
+	movements.resize(stats.MAX_UFOS)
+	colors.resize(stats.MAX_UFOS)
 	stun_timers.resize(stats.MAX_UFOS)
 	flash_timers.resize(stats.MAX_UFOS)
 	death_timers.resize(stats.MAX_UFOS)
@@ -108,9 +124,14 @@ func setup_multimesh() -> void:
 	#obligatorio. Atributos de multimesh
 	multimesh.instance_count = stats.MAX_UFOS
 	multimesh.visible_instance_count = 0
-func initial_spawn() -> void:
+#func initial_spawn() -> void:
+	#for i in stats.MAX_INITIAL_UFOS:
+		#spawn_ufo(inner.position + Vector2(randf(), randf()) * inner.size)
+	#pass
+
+func initial_spawn() -> void: #este esta muy bien
 	for i in stats.MAX_INITIAL_UFOS:
-		spawn_ufo(inner.position + Vector2(randf(), randf()) * inner.size)
+		spawn_ufo(stats.normal)
 	pass
 func update_movement(delta: float) -> void:
 	#Esto idealmente tomaria de una seccion que yo determine
@@ -162,7 +183,7 @@ func update_spawns(_delta) -> void:
 	if timer < 0 :
 		if active_count < (stats.MAX_INITIAL_UFOS * 2) and Enums.rand_float(0,1) < stats.SPAWN_RATE:
 			for i in stats.SPAWN_PACK:
-				spawn_ufo(inner.position + Vector2(randf(), randf()) * inner.size)
+				spawn_ufo(stats.normal)
 		timer = stats.SPAWN_TIMER
 	pass
 func update_flash(delta: float) -> void:
@@ -203,6 +224,18 @@ func bounce_scale(time_left: float) -> float:
 	else:
 		var t: float = (p - BOUNCE_GROW_END) / (1.0 - BOUNCE_GROW_END)
 		return lerpf(BOUNCE_GROW, 1.0, smoothstep(0.0, 1.0, t))
+
+func color_to_frame(color_name: String) -> float:
+	match color_name.strip_edges().to_lower():
+		"blue":
+			return 0.0
+		"yellow":
+			return 1.0
+		"red":
+			return 2.0
+		_:
+			return 0.0
+
 func sync_multimesh() -> void:
 	for i in active_count:
 		#Para cada instancia activa
@@ -234,9 +267,9 @@ func sync_multimesh() -> void:
 		#envia datos para el dibujo
 		multimesh.set_instance_transform_2d(i, Transform2D(angle, Vector2(1, -1) * diminish, 0.0, draw_pos))
 
-		var frame: int = clampi(stats.UFO_HEALTH - health[i], 0, 2)
+		var color_frame: float = color_to_frame(colors[i])
 		#envia datos para el shader
-		multimesh.set_instance_custom_data(i, Color(frame, flash_progress, fade_progress, 0))
+		multimesh.set_instance_custom_data(i, Color(color_frame, flash_progress, fade_progress, 0.0))
 	
 	multimesh.visible_instance_count = active_count
 
@@ -252,7 +285,7 @@ func apply_shoot(center : Vector2, radius : float, damage: int) -> void:
 			health[i] -= damage
 			flash_timers[i] = HIT_FLASH_TIME
 			pendulum_boosts[i] = PENDULUM_HIT_BOOST   # nuevo: el péndulo se acelera de golpe
-			damage_label.spawn(positions[i] + Vector2(0, -stats.UFO_RADIUS), damage)
+			damage_label.spawn(positions[i] + Vector2(0, -radius), damage)
 			if health[i] <= 0:
 				death_timers[i] = DEATH_TIME
 				stun_timers[i] = DEATH_TIME   # quieto (y vibrando) mientras muere
@@ -262,6 +295,7 @@ func apply_shoot(center : Vector2, radius : float, damage: int) -> void:
 				bounce_timers[i] = BOUNCE_TIME   # NUEVO: solo rebota si sobrevive al golpe
 	if total_experience > 0 :
 		experience_gained.emit(total_experience * stats.UFO_EXPERIENCE)
+		#hay que distinguir entre el tipo de ufo para la experiencia, esta mal esto ahora
 
 func remove_ufo(i: int) -> void:
 	if i < 0 or i >= active_count:
@@ -272,6 +306,10 @@ func remove_ufo(i: int) -> void:
 	phases[i] = phases[last]
 	pendulum_boosts[i] = pendulum_boosts[last]
 	health[i] = health[last]
+	experience[i] = experience[last]
+	size[i] = size[last]
+	movements[i] = movements[last]
+	colors[i] = colors[last]
 	stun_timers[i] = stun_timers[last]
 	flash_timers[i] = flash_timers[last]
 	death_timers[i] = death_timers[last]

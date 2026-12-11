@@ -16,7 +16,7 @@ func _process(_delta: float) -> void:
 
 func init():
 	$EntityManager.initial_spawn()
-	$Timer.start(10)
+	$Timer.start(30)
 	visible = true
 	$Background.visible = true
 	$StageCanvas.init()

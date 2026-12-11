@@ -118,6 +118,7 @@ unas cuantas mas serian buena idea
 - normal explosivo, al morir hace una pulsacion que hace daño en area
 - normal blackhole, al morir crea una una zona que atrae enemigos durante 1-2 segundos
 - Enemigo que huye de la mira
+-enemigo que cura en pulsaciones
 - Enemigo que se divide al morir
 - Normal arcoiris, matarla desencadena un evento aleatorio
 
@@ -140,3 +141,37 @@ Entonces comienza la pelea, y el tema es sencillo.
 Los jefes tienen mucha vida y se protegen por rayos que emiten "guardaespaldas" naves que generan un escudo al jefe, primero acaba con ellos.
 
 Por ejemplo, el primer jefe deberia tener 2 guardaespaldas y el ultimo deberia tener muchisimos mas. de ese modo podemos inflar su vida
+
+
+
+##FINALMENTE EMPEZAMOS A GESTIONAR EL PRODUCTO FINAL
+
+Ya tenemos la forma de hacer mejoras, el menu principal, la tienda, y mas o menos lo que es el stage.
+
+Algo importante es que creo que deberiamos empezar por trabajar con los ufos para darle una estructura correcta desde el vamos
+como funcionan sus vidas, y como funciona la distribucion de sprites, azul->amarillo->rojo. 
+El codigo que maneja los ufos deberia cumplir con lo siguiente:
+-Todos los efectos visuales ya definidos(balance sobre su eje, hitflash, diminish al morir, etc).
+-se crean y se mueven fuera de pantalla, al "activarse" entran desde fuera de la pantalla, y luego de cierta cantidad de rebotes(8 o 10) salen de pantalla y se desactivan
+-El movimiento predefinido es el que ya tienen, pero pueden tener distintos movimiento despendiendo de que tipo ufo sea.
+Por ejemplo, un ufo enano aparece exclusivamente desde un lado de la pantalla, se mueve rapidamente hacia el otro, y se va sin rebotar ni una sola vez.
+Todos tienen la misma base creada como ya esta, usando una estructura basada en datos.
+
+-Debe estar la posibilidad de inicializar varios enemigos muy cerca, con la misma direccion y velocidad, que sea como un grupo que va junto para que el jugador mate a varios a la vez
+
+Deben ser suceptibles en todo momento a cambiar su movimiento dependiendo de lo que pase, por ejemplo, un efecto podria hacer que todos bajen su velocidad durante 5s
+o un efecto de agujero negro podria hacer que los enemigos circundantes se muevan a un determinado punto de ese agujero negro por 5s
+
+La idea es poder inicializar distintos tipos que interactuan entre si, con movimiento tamaño color puntaje y todo a la medida.
+
+Se necesita que el codigo recibaparametros que dictaminen la vida, las fases, el tipo, el puntaje, tamaño y las probabilidades de multiples cosas
+como la probabilidad de que aparezca cada tipo, la probabilidad de aparecer en grupo, tambien los parametros simples de cada tipo, como su daño
+rango, duracion etc dependiendo del tipo por supuesto.
+
+
+
+
+
+
+
+
