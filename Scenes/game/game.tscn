@@ -39,7 +39,6 @@
 [ext_resource type="AudioStream" uid="uid://ccitejh8s6wk6" path="res://Assets/sound effects/UI SFX_FEEDBACK_Woop.ogg" id="30_5a7di"]
 [ext_resource type="Script" uid="uid://bc1w8xkm34go6" path="res://Scenes/game/Stage/Canvas/stage_canvas.gd" id="30_dlowu"]
 [ext_resource type="FontFile" uid="uid://b7633adwlstvg" path="res://Assets/misc/upheavtt.ttf" id="31_2700v"]
-[ext_resource type="Texture2D" uid="uid://cqv4ndv4u87yw" path="res://Assets/moneda_dorada_32x32.png" id="31_rmb0i"]
 [ext_resource type="Texture2D" uid="uid://dgcdiu7aw842j" path="res://Assets/misc/bala.png" id="32_2700v"]
 [ext_resource type="Script" uid="uid://61cr6jvviiyx" path="res://Scenes/game/Stage/Canvas/stage_progress_bar.gd" id="38_dlowu"]
 [ext_resource type="AudioStream" uid="uid://d1cjlbw37cx8u" path="res://Assets/sound effects/SaturdayNight.wav" id="40_gnbld"]
@@ -107,7 +106,7 @@ shader_parameter/frame_count = 3.0
 shader_parameter/flash_color = Color(1, 1, 1, 1)
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2a0ah"]
-random_pitch = 1.0263338
+random_pitch = 1.0594631
 streams_count = 1
 stream_0/stream = ExtResource("30_5a7di")
 
@@ -459,11 +458,11 @@ font_size = 32
 [node name="Particles" type="Node2D" parent="Stage/EntityManager" unique_id=1607769020]
 script = ExtResource("29_m3b5m")
 data = ExtResource("11_rmb0i")
-texture = ExtResource("31_rmb0i")
-color = Color(1, 0.93333334, 0, 1)
+color = Color(0.91494375, 0.6539545, 0.9823459, 1)
 
 [node name="AudioManager" type="AudioStreamPlayer2D" parent="Stage/EntityManager/Particles" unique_id=234292079]
 stream = SubResource("AudioStreamRandomizer_2a0ah")
+max_polyphony = 3
 
 [node name="StageCanvas" type="CanvasLayer" parent="Stage" unique_id=1125312283 node_paths=PackedStringArray("time_label", "progress_bar", "menu", "menu_shade", "menu_button", "ui_chamber")]
 visible = false
@@ -694,7 +693,6 @@ mouse_filter = 2
 [connection signal="timeout" from="Stage/Timer" to="Stage" method="_on_timer_timeout"]
 [connection signal="ammo_reset" from="Stage/Player" to="Stage" method="ammo_reset"]
 [connection signal="shoot_fired" from="Stage/Player" to="Stage" method="shoot_fired"]
-[connection signal="experience_gained" from="Stage/EntityManager" to="Stage" method="experience_gained"]
 [connection signal="pause" from="Stage/StageCanvas" to="Stage" method="_on_pause"]
 [connection signal="button_down" from="Stage/StageCanvas/Control/MenuButton" to="Stage/StageCanvas" method="_on_menu_button"]
 [connection signal="pressed" from="Stage/StageCanvas/Control/Menu/Resume" to="Stage/StageCanvas" method="_on_menu_button"]

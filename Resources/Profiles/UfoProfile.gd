@@ -19,11 +19,11 @@ class_name UfoProfile
 	"radius": 24, #24 en un dibujo de 64x64
 	"movement" : "normal",
 	"hp" : 1,
-	"experience" : 10,
+	"experience" : 1,
 	"velocity" : 122,
-	"color" : "yellow",
+	"color" : "blue",
 	"prob" : 1.0,
-	"initial_position" : ""
+	"initial_position" : "normal"
 }
 
 var small_one: Dictionary = {
@@ -31,7 +31,7 @@ var small_one: Dictionary = {
 	"radius" : 12,
 	"movement" : "side_to_side",
 	"hp" : 1,
-	"experience" : 100,
+	"experience" : 1,
 	"velocity" : 244,
 	"color" : "red",
 	"prob" : 1.0,
@@ -43,7 +43,7 @@ var big_one: Dictionary = {
 	"radius": 48,
 	"movement" : "normal",
 	"hp" : 3,
-	"experience" : 30,
+	"experience" : 1,
 	"velocity" : 88,
 	"color" : "yellow",
 	"prob" : 1.0,

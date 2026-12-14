@@ -5,7 +5,7 @@
 [resource]
 script = ExtResource("1_tejoi")
 MAX_UFOS = 2000
-MAX_INITIAL_UFOS = 30
+MAX_INITIAL_UFOS = 300
 SPAWN_RATE = 0.25
 SPAWN_TIMER = 4.0
 SPAWN_PACK = 5

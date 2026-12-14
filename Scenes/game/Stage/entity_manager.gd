@@ -2,9 +2,9 @@ extends Node
 
 class_name EntityManager
 
+#buscar inconsistencias
 
 var paused: bool = true
-signal experience_gained(amount:float)
 
 #@onready var play_area : Rect2 = get_viewport().get_visible_rect() #MAl, ajustarlo
 @onready var play_area : Rect2 = Rect2(0, 0, 1280, 625)
@@ -32,6 +32,8 @@ const BOUNCE_GROW: float = 1.1          # escala máxima (se agranda más de lo 
 const BOUNCE_SHRINK_END: float = 0.25    # fracción del tiempo en que termina de encogerse
 const BOUNCE_GROW_END: float = 0.60      # fracción del tiempo en que alcanza el tamaño máximo
 
+# NUEVO: dispersión de la dirección de spawn respecto a la dirección "hacia adentro"
+const SPAWN_SPREAD: float = deg_to_rad(75.0)   # 75°: dispersión máxima respecto a la dirección "hacia adentro"
 #Declaracion de los arreglos | Packed es un tipo especial que ahorra espacio
 #Datos importantes
 var positions: PackedVector2Array
@@ -68,7 +70,9 @@ func spawn_ufo(ufo:Dictionary) -> bool:
 	
 	
 	positions[i] = get_position(ufo["initial_position"])
-	velocities[i] = Vector2.from_angle(randf() * TAU) * ufo["velocity"] * Enums.rand_float(1.0, 1.5)#TAU = 2PI
+	# CAMBIO: la dirección ahora depende del lado por el que nace (get_angle)
+	velocities[i] = Vector2.from_angle(get_angle(ufo["initial_position"], positions[i])) * ufo["velocity"] * Enums.rand_float(1.0, 1.5)
+	# CAMBIO: phases es solo la fase del péndulo (animación), independiente de la dirección
 	phases[i] = randf() * TAU
 	pendulum_boosts[i] = 0.0
 	health[i] = ufo["hp"]
@@ -77,10 +81,10 @@ func spawn_ufo(ufo:Dictionary) -> bool:
 	birth_timers[i] = BIRTH_TIME
 	bounce_timers[i] = 0.0        # NUEVO
 	stun_timers[i] = BIRTH_TIME   # quieto y vibrando mientras nace
-	size[i] = ufo["size"]
-	experience[i] = ufo["experience"]
-	movements[i] = ufo["movement"]
-	colors[i] = ufo["color"]
+	size[i] = ufo["size"] #no hace nada
+	experience[i] = ufo["experience"] #no hace nada
+	movements[i] = ufo["movement"] #para update movement
+	colors[i] = ufo["color"] #ya sirve
 	#Una vez inicializado, entonces aumentamos el conteo a uno
 	active_count += 1
 	return true
@@ -98,8 +102,24 @@ func _process(delta: float) -> void:
 	sync_multimesh()
 
 func get_position(cosa : String) -> Vector2:
-	return (inner.position + Vector2(randf(), randf()) * inner.size)
+	var choice: int = randi_range(1, 3)
+	match choice:
+		1: return Vector2(randf_range(-240, -40), randf_range(-240,625))
+		2: return Vector2(randf_range(1280+40, 1280 + 240 ), randf_range(-240,625))
+		_: return Vector2(randf_range(0,1280), randf_range(-240,-40))
 
+# CAMBIO: devuelve el ángulo (radianes) de la dirección inicial.
+# Deduce el lado de nacimiento por la posición (los rangos de x de get_position no se superponen)
+# y apunta hacia el interior de la pantalla con una dispersión de ±SPAWN_SPREAD.
+func get_angle(cosa: String, posicion : Vector2 ) -> float:
+	var base: float
+	if posicion.x < 0.0:
+		base = 0.0            # nació a la izquierda -> apunta a la derecha
+	elif posicion.x > play_area.end.x:
+		base = PI             # nació a la derecha -> apunta a la izquierda
+	else:
+		base = PI / 2.0       # nació arriba -> apunta hacia abajo (en Godot +Y es abajo)
+	return base + randf_range(-SPAWN_SPREAD, SPAWN_SPREAD)
 
 
 func init_pool() -> bool:
@@ -134,36 +154,48 @@ func initial_spawn() -> void: #este esta muy bien
 		spawn_ufo(stats.normal)
 	pass
 func update_movement(delta: float) -> void:
-	#Esto idealmente tomaria de una seccion que yo determine
-	#no del viewport
 	var min_x: float = play_area.position.x + stats.UFO_RADIUS
 	var max_x: float = play_area.end.x - stats.UFO_RADIUS
 	var min_y: float = play_area.position.y + stats.UFO_RADIUS
 	var max_y: float = play_area.end.y - stats.UFO_RADIUS
-	for i in active_count:
+	var despawn_x: float = stats.UFO_RADIUS * 2.0
+
+	for i in range(active_count - 1, -1, -1):
 		if stun_timers[i] > 0.0:
 			stun_timers[i] -= delta
-			continue #sale de esta iteracion y pasa a la siguiente
+			continue
+
 		var pos: Vector2 = positions[i] + velocities[i] * delta
-		#Para cada entidad, calculamos su proxima posicion
 		var vel: Vector2 = velocities[i]
-		#la velocidad puede servir como direccion en este caso
-		if pos.x < min_x:
-			pos.x = min_x
-			vel.x = absf(vel.x)
-		elif pos.x > max_x:
-			pos.x = max_x
-			vel.x = -absf(vel.x)
-		if pos.y < min_y:
-			pos.y = min_y
-			vel.y = absf(vel.y)
-		elif pos.y > max_y:
-			pos.y = max_y
-			vel.y = -absf(vel.y)
-			#se invierte la velocidad si escapa de los limites
-			#esto funciona siempre que el spawn sea dentro de pantalla
-		positions[i] = pos
-		velocities[i] = vel
+
+		# CAMBIO: ya no se "clampa" la posición. Solo se invierte la velocidad
+		# cuando el UFO está fuera del borde Y se está alejando de la zona de juego.
+		match movements[i]:
+			"side_to_side":
+				# X libre, solo rebota arriba y abajo
+				if pos.y < min_y and vel.y < 0.0:
+					vel.y = -vel.y
+				elif pos.y > max_y and vel.y > 0.0:
+					vel.y = -vel.y
+			"normal":
+				# rebote en los 4 bordes, sin teletransportar la posición
+				if pos.x < min_x and vel.x < 0.0:
+					vel.x = -vel.x
+				elif pos.x > max_x and vel.x > 0.0:
+					vel.x = -vel.x
+				if pos.y < min_y and vel.y < 0.0:
+					vel.y = -vel.y
+				elif pos.y > max_y and vel.y > 0.0:
+					vel.y = -vel.y
+		var escaped: bool = movements[i] == "side_to_side" and (
+			(vel.x > 0.0 and pos.x > play_area.end.x + despawn_x) or
+			(vel.x < 0.0 and pos.x < play_area.position.x - despawn_x)
+		)
+		if escaped:
+			remove_ufo(i)
+		else:
+			positions[i] = pos
+			velocities[i] = vel
 func update_pendulum(delta: float) -> void:
 	
 	for i in active_count:
@@ -207,7 +239,7 @@ func update_death(delta: float) -> void:
 			continue
 		death_timers[i] -= delta
 		if death_timers[i] <= 0.0:
-			$Particles.burst(positions[i])
+			$Particles.burst_at(positions[i], experience[i])
 			remove_ufo(i)
 # NUEVO: devuelve el multiplicador de escala del rebote (1.0 = sin efecto)
 # Tres tramos: 1.0 -> SHRINK (se encoge) -> GROW (se agranda de más) -> 1.0 (se asienta)
@@ -277,7 +309,6 @@ func sync_multimesh() -> void:
 
 func apply_shoot(center : Vector2, radius : float, damage: int) -> void:
 	var hit_distance = intersection(radius)
-	var total_experience : int = 0
 	for i in range(active_count - 1, -1, -1):
 		if health[i] <= 0 or birth_timers[i] > 0.0:
 			continue   # muriendo o naciendo, no se golpea
@@ -289,13 +320,9 @@ func apply_shoot(center : Vector2, radius : float, damage: int) -> void:
 			if health[i] <= 0:
 				death_timers[i] = DEATH_TIME
 				stun_timers[i] = DEATH_TIME   # quieto (y vibrando) mientras muere
-				total_experience += 1
 			else:
 				#stun_timers[i] = 0.50 probando sin esto
-				bounce_timers[i] = BOUNCE_TIME   # NUEVO: solo rebota si sobrevive al golpe
-	if total_experience > 0 :
-		experience_gained.emit(total_experience * stats.UFO_EXPERIENCE)
-		#hay que distinguir entre el tipo de ufo para la experiencia, esta mal esto ahora
+				bounce_timers[i] = BOUNCE_TIME   # NUEVO: solo rebota si sobrevive al golpea
 
 func remove_ufo(i: int) -> void:
 	if i < 0 or i >= active_count:

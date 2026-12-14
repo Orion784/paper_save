@@ -12,6 +12,7 @@ func _ready() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
 	$StageCanvas.update_time_label($Timer.time_left)
+	hover_on_experience()
 	pass
 
 func init():
@@ -48,6 +49,10 @@ func shoot_fired(center:Vector2, radius : float, damage: float, ammo:int) -> voi
 	$EntityManager.apply_shoot(center,radius,damage)
 	$StageCanvas.hide_ammo()
 	#le decimos a stagecanvas que disminuya el [chamber]
+	pass
+
+func hover_on_experience() -> void :
+	$EntityManager/Particles.check_particles(get_global_mouse_position(), $Player.stats.radius)
 	pass
 
 
