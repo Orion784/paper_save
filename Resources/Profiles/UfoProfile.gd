@@ -23,7 +23,8 @@ class_name UfoProfile
 	"velocity" : 122,
 	"color" : "blue",
 	"prob" : 1.0,
-	"initial_position" : "normal"
+	"initial_position" : "normal",
+	"type": "normal"
 }
 
 var small_one: Dictionary = {
@@ -35,7 +36,8 @@ var small_one: Dictionary = {
 	"velocity" : 244,
 	"color" : "red",
 	"prob" : 1.0,
-	"initial_position" : ""
+	"initial_position" : "",
+	"type": "normal"
 }
 
 var big_one: Dictionary = {
@@ -47,5 +49,6 @@ var big_one: Dictionary = {
 	"velocity" : 88,
 	"color" : "yellow",
 	"prob" : 1.0,
-	"initial_position" : ""
+	"initial_position" : "",
+	"type": "normal"
 }

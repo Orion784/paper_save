@@ -6,6 +6,10 @@ class_name EntityManager
 
 var paused: bool = true
 
+#Aca hay que poner todos los tipos de ufo, sino, salta error
+var ufo_death_count : Dictionary = {
+	"normal" = 0
+}
 #@onready var play_area : Rect2 = get_viewport().get_visible_rect() #MAl, ajustarlo
 @onready var play_area : Rect2 = Rect2(0, 0, 1280, 625)
 @onready var inner: Rect2 = play_area.grow(-stats.UFO_RADIUS) #bordea la zona para que no haya errores
@@ -43,6 +47,7 @@ var experience: PackedFloat32Array
 var size: PackedFloat32Array
 var movements: Array
 var colors: Array[String]
+var types: Array[String]
 #Datos de animación
 var phases: PackedFloat32Array
 var pendulum_boosts: PackedFloat32Array  # nuevo: velocidad extra del péndulo tras un golpe
@@ -85,6 +90,7 @@ func spawn_ufo(ufo:Dictionary) -> bool:
 	experience[i] = ufo["experience"] #no hace nada
 	movements[i] = ufo["movement"] #para update movement
 	colors[i] = ufo["color"] #ya sirve
+	types[i] = ufo["type"]
 	#Una vez inicializado, entonces aumentamos el conteo a uno
 	active_count += 1
 	return true
@@ -133,6 +139,7 @@ func init_pool() -> bool:
 	size.resize(stats.MAX_UFOS)
 	movements.resize(stats.MAX_UFOS)
 	colors.resize(stats.MAX_UFOS)
+	types.resize(stats.MAX_UFOS)
 	stun_timers.resize(stats.MAX_UFOS)
 	flash_timers.resize(stats.MAX_UFOS)
 	death_timers.resize(stats.MAX_UFOS)
@@ -239,6 +246,8 @@ func update_death(delta: float) -> void:
 			continue
 		death_timers[i] -= delta
 		if death_timers[i] <= 0.0:
+			ufo_death_count[types[i]] += 1
+			print("se murieron en total: " + str(ufo_death_count[types[i]]))
 			$Particles.burst_at(positions[i], experience[i])
 			remove_ufo(i)
 # NUEVO: devuelve el multiplicador de escala del rebote (1.0 = sin efecto)
@@ -337,6 +346,7 @@ func remove_ufo(i: int) -> void:
 	size[i] = size[last]
 	movements[i] = movements[last]
 	colors[i] = colors[last]
+	types[i] = types[last]
 	stun_timers[i] = stun_timers[last]
 	flash_timers[i] = flash_timers[last]
 	death_timers[i] = death_timers[last]

@@ -40,7 +40,10 @@
 [ext_resource type="Script" uid="uid://bc1w8xkm34go6" path="res://Scenes/game/Stage/Canvas/stage_canvas.gd" id="30_dlowu"]
 [ext_resource type="FontFile" uid="uid://b7633adwlstvg" path="res://Assets/misc/upheavtt.ttf" id="31_2700v"]
 [ext_resource type="Texture2D" uid="uid://dgcdiu7aw842j" path="res://Assets/misc/bala.png" id="32_2700v"]
+[ext_resource type="Script" uid="uid://dytkur23e10a" path="res://Scenes/game/UI/stage_start_anim.gd" id="38_8demq"]
 [ext_resource type="Script" uid="uid://61cr6jvviiyx" path="res://Scenes/game/Stage/Canvas/stage_progress_bar.gd" id="38_dlowu"]
+[ext_resource type="Script" uid="uid://d2eboit682akj" path="res://Scenes/game/UI/stage_outro_anim.gd" id="39_8demq"]
+[ext_resource type="Texture2D" uid="uid://cqv4ndv4u87yw" path="res://Assets/moneda_dorada_32x32.png" id="40_ebejp"]
 [ext_resource type="AudioStream" uid="uid://d1cjlbw37cx8u" path="res://Assets/sound effects/SaturdayNight.wav" id="40_gnbld"]
 [ext_resource type="Texture2D" uid="uid://c6p5c72x5yebt" path="res://Assets/cursor_paper_32.png" id="41_k5vhh"]
 [ext_resource type="Script" uid="uid://djwoi1h5r5vxx" path="res://Scenes/game/MOUSE TEMPORAL BORRAR.gd" id="42_vewj5"]
@@ -137,7 +140,6 @@ shader_parameter/mask_strength = 0.3
 
 [node name="Game" type="Node2D" unique_id=1666873034 node_paths=PackedStringArray("state_node")]
 script = ExtResource("1_2700v")
-opening_state = 2
 state_node = [NodePath("MainMenu"), NodePath("Shop"), NodePath("Stage")]
 
 [node name="Data" type="Node2D" parent="." unique_id=1750733494]
@@ -150,6 +152,7 @@ script = ExtResource("3_iedfw")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=539190627]
 layer = -2
+visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Background" unique_id=1852096254]
 material = SubResource("ShaderMaterial_2ov6r")
@@ -245,6 +248,8 @@ anchors_preset = 11
 anchor_left = 1.0
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = -400.0
+offset_top = 177.0
 grow_horizontal = 0
 grow_vertical = 2
 size_flags_vertical = 3
@@ -258,6 +263,7 @@ script = ExtResource("10_gnbld")
 data = ExtResource("11_rmb0i")
 
 [node name="ShopCanvas" type="CanvasLayer" parent="Shop" unique_id=426446954]
+visible = false
 
 [node name="Control" type="Control" parent="Shop/ShopCanvas" unique_id=831682384]
 layout_mode = 3
@@ -459,13 +465,14 @@ font_size = 32
 script = ExtResource("29_m3b5m")
 data = ExtResource("11_rmb0i")
 color = Color(0.91494375, 0.6539545, 0.9823459, 1)
+merge_count = 4
+merge_distance = 48.0
 
 [node name="AudioManager" type="AudioStreamPlayer2D" parent="Stage/EntityManager/Particles" unique_id=234292079]
 stream = SubResource("AudioStreamRandomizer_2a0ah")
 max_polyphony = 3
 
 [node name="StageCanvas" type="CanvasLayer" parent="Stage" unique_id=1125312283 node_paths=PackedStringArray("time_label", "progress_bar", "menu", "menu_shade", "menu_button", "ui_chamber")]
-visible = false
 script = ExtResource("30_dlowu")
 time_label = NodePath("Control/TimeLabel")
 progress_bar = NodePath("Control/StageProgressBar")
@@ -552,19 +559,6 @@ grow_vertical = 2
 mouse_filter = 0
 texture = ExtResource("19_btxna")
 
-[node name="MoneyLabel" type="Label" parent="Stage/StageCanvas/Control" unique_id=2127687350]
-layout_mode = 0
-offset_left = 517.0
-offset_top = 99.0
-offset_right = 760.0
-offset_bottom = 204.0
-theme_override_fonts/font = ExtResource("31_2700v")
-theme_override_font_sizes/font_size = 35
-text = "0
-
-"
-horizontal_alignment = 1
-
 [node name="StageProgressBar" type="ProgressBar" parent="Stage/StageCanvas/Control" unique_id=375365708]
 layout_mode = 1
 anchors_preset = 5
@@ -591,6 +585,7 @@ text = "| |"
 icon = ExtResource("18_68wwg")
 
 [node name="Menu" type="TextureRect" parent="Stage/StageCanvas/Control" unique_id=394418137]
+visible = false
 layout_mode = 0
 offset_left = 452.0
 offset_top = 163.0
@@ -600,17 +595,6 @@ texture = ExtResource("9_27ybv")
 expand_mode = 1
 
 [node name="Resume" parent="Stage/StageCanvas/Control/Menu" unique_id=2107266771 instance=ExtResource("5_hy3pq")]
-layout_mode = 1
-offset_left = -75.5
-offset_top = -108.0
-offset_right = 89.5
-offset_bottom = -43.0
-text = "Resume
-"
-icon = ExtResource("18_68wwg")
-
-[node name="Play" parent="Stage/StageCanvas/Control/Menu" unique_id=904309247 instance=ExtResource("5_hy3pq")]
-visible = false
 layout_mode = 1
 offset_left = -75.5
 offset_top = -108.0
@@ -626,6 +610,209 @@ offset_left = -79.5
 offset_top = 41.0
 offset_right = 85.5
 offset_bottom = 106.0
+text = "shop"
+icon = ExtResource("18_68wwg")
+
+[node name="StageStartAnim" type="Control" parent="Stage/StageCanvas/Control" unique_id=173440490]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("38_8demq")
+
+[node name="TextureRect" type="TextureRect" parent="Stage/StageCanvas/Control/StageStartAnim" unique_id=1809754285]
+modulate = Color(0, 0, 0, 0.36862746)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("19_btxna")
+
+[node name="Label" type="Label" parent="Stage/StageCanvas/Control/StageStartAnim" unique_id=1859823798]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("24_tawbq")
+theme_override_font_sizes/font_size = 124
+text = "5"
+
+[node name="Timer" type="Timer" parent="Stage/StageCanvas/Control/StageStartAnim" unique_id=1067739160]
+one_shot = true
+
+[node name="StageOutroAnim" type="Control" parent="Stage/StageCanvas/Control" unique_id=282185750]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("39_8demq")
+
+[node name="TextureRect" type="TextureRect" parent="Stage/StageCanvas/Control/StageOutroAnim" unique_id=1390084390]
+modulate = Color(0, 0, 0, 0.59607846)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -2.0
+offset_top = -23.0
+offset_right = 17.0
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 0
+texture = ExtResource("19_btxna")
+expand_mode = 1
+
+[node name="Title" type="Label" parent="Stage/StageCanvas/Control/StageOutroAnim" unique_id=1508093622]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -73.0
+offset_top = -325.5
+offset_right = 73.0
+offset_bottom = -242.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(1, 0.49019608, 0, 1)
+theme_override_colors/font_outline_color = Color(1, 1, 1, 1)
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("24_tawbq")
+theme_override_font_sizes/font_size = 64
+text = "TIME!"
+
+[node name="Score" type="VBoxContainer" parent="Stage/StageCanvas/Control/StageOutroAnim" unique_id=1670609813]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -131.0
+offset_top = -212.0
+offset_right = 131.0
+offset_bottom = 56.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset_ratio = Vector2(0.5, 0)
+offset_transform_visual_only = false
+
+[node name="ParticlesScore" type="HBoxContainer" parent="Stage/StageCanvas/Control/StageOutroAnim/Score" unique_id=1027005815]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="TextureRect" type="TextureRect" parent="Stage/StageCanvas/Control/StageOutroAnim/Score/ParticlesScore" unique_id=752431124]
+layout_mode = 2
+texture = ExtResource("40_ebejp")
+
+[node name="Label" type="Label" parent="Stage/StageCanvas/Control/StageOutroAnim/Score/ParticlesScore" unique_id=124262698]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("31_2700v")
+theme_override_font_sizes/font_size = 32
+text = "24x5000"
+
+[node name="UfoScore1" type="HBoxContainer" parent="Stage/StageCanvas/Control/StageOutroAnim/Score" unique_id=805880023]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="TextureRect" type="TextureRect" parent="Stage/StageCanvas/Control/StageOutroAnim/Score/UfoScore1" unique_id=2037757503]
+layout_mode = 2
+texture = ExtResource("21_68wwg")
+
+[node name="Label" type="Label" parent="Stage/StageCanvas/Control/StageOutroAnim/Score/UfoScore1" unique_id=1815976363]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("31_2700v")
+theme_override_font_sizes/font_size = 32
+text = "24x5000"
+
+[node name="UfoScore2" type="HBoxContainer" parent="Stage/StageCanvas/Control/StageOutroAnim/Score" unique_id=599186188]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="TextureRect" type="TextureRect" parent="Stage/StageCanvas/Control/StageOutroAnim/Score/UfoScore2" unique_id=1438365041]
+layout_mode = 2
+texture = ExtResource("21_68wwg")
+
+[node name="Label" type="Label" parent="Stage/StageCanvas/Control/StageOutroAnim/Score/UfoScore2" unique_id=2124187480]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("31_2700v")
+theme_override_font_sizes/font_size = 32
+text = "24x5000"
+
+[node name="UfoScore3" type="HBoxContainer" parent="Stage/StageCanvas/Control/StageOutroAnim/Score" unique_id=943221386]
+layout_mode = 2
+theme_override_constants/separation = 64
+
+[node name="TextureRect" type="TextureRect" parent="Stage/StageCanvas/Control/StageOutroAnim/Score/UfoScore3" unique_id=269155181]
+layout_mode = 2
+texture = ExtResource("21_68wwg")
+
+[node name="Label" type="Label" parent="Stage/StageCanvas/Control/StageOutroAnim/Score/UfoScore3" unique_id=1303896082]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("31_2700v")
+theme_override_font_sizes/font_size = 32
+text = "24x5000"
+
+[node name="Money" type="HBoxContainer" parent="Stage/StageCanvas/Control/StageOutroAnim" unique_id=23679393]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -107.5
+offset_top = 99.0
+offset_right = 107.5
+offset_bottom = 139.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Stage/StageCanvas/Control/StageOutroAnim/Money" unique_id=120519416]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("31_2700v")
+theme_override_font_sizes/font_size = 48
+text = "MONEY"
+
+[node name="Money" type="Label" parent="Stage/StageCanvas/Control/StageOutroAnim/Money" unique_id=1588408132]
+layout_mode = 2
+theme_override_fonts/font = ExtResource("31_2700v")
+theme_override_font_sizes/font_size = 48
+text = "32000"
+
+[node name="Play" parent="Stage/StageCanvas/Control/StageOutroAnim" unique_id=1924443919 instance=ExtResource("5_hy3pq")]
+layout_mode = 1
+offset_left = 219.0
+offset_top = -181.0
+offset_right = 384.0
+offset_bottom = -116.0
+text = "Play
+"
+icon = ExtResource("18_68wwg")
+
+[node name="Shop" parent="Stage/StageCanvas/Control/StageOutroAnim" unique_id=278297435 instance=ExtResource("5_hy3pq")]
+layout_mode = 1
+offset_left = 222.0
+offset_top = -53.0
+offset_right = 387.0
+offset_bottom = 12.0
 text = "shop"
 icon = ExtResource("18_68wwg")
 
@@ -672,6 +859,7 @@ script = ExtResource("42_vewj5")
 layer = 5
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=912602946]
+visible = false
 material = SubResource("ShaderMaterial_4tnyi")
 anchors_preset = 15
 anchor_right = 1.0
@@ -696,6 +884,9 @@ mouse_filter = 2
 [connection signal="pause" from="Stage/StageCanvas" to="Stage" method="_on_pause"]
 [connection signal="button_down" from="Stage/StageCanvas/Control/MenuButton" to="Stage/StageCanvas" method="_on_menu_button"]
 [connection signal="pressed" from="Stage/StageCanvas/Control/Menu/Resume" to="Stage/StageCanvas" method="_on_menu_button"]
-[connection signal="pressed" from="Stage/StageCanvas/Control/Menu/Play" to="Stage" method="on_button_retry"]
 [connection signal="pressed" from="Stage/StageCanvas/Control/Menu/Shop" to="Stage" method="on_button_shop"]
+[connection signal="timeout" from="Stage/StageCanvas/Control/StageStartAnim/Timer" to="Stage" method="start_stage"]
+[connection signal="timeout" from="Stage/StageCanvas/Control/StageStartAnim/Timer" to="Stage/StageCanvas/Control/StageStartAnim" method="_on_timer_timeout"]
+[connection signal="pressed" from="Stage/StageCanvas/Control/StageOutroAnim/Play" to="Stage" method="on_button_retry"]
+[connection signal="pressed" from="Stage/StageCanvas/Control/StageOutroAnim/Shop" to="Stage" method="on_button_shop"]
 [connection signal="finished" from="MainTheme" to="." method="_on_main_theme_finished"]

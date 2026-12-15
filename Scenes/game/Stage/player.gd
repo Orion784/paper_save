@@ -6,6 +6,7 @@ class_name Player
 #@export var recharge_speed : float
 @export var ammo : int = 6
 
+var can_shoot : bool = false
 var paused : bool = true
 @onready var cadence: float = stats.shot_timer
 
@@ -18,8 +19,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	position = get_global_mouse_position()
 	if !paused:
+		position = get_global_mouse_position()
 		$Sprite2D.rotation += _delta * 3
 		if $Sprite2D.rotation > 360:
 			$Sprite2D.rotation = 0
@@ -32,7 +33,7 @@ func damage_output() -> float:
 		return stats.base_damage #se envia el rango, el daño, el multiplicador
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("shoot") and !paused and !is_charging():
+	if event.is_action_pressed("shoot") and !paused and !is_charging() and can_shoot:
 		shoot_fired.emit(global_position, stats.radius, damage_output(), ammo)
 		decrease_ammo()
 		Sfx.play()

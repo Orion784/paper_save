@@ -41,12 +41,8 @@ func show_time_left(_delta) -> void :
 	time_label.text = str(snapped(time_left, 0.01))
 	pass
 
-func time_out() -> void:
-	menu.visible = true
-	menu_shade.visible = true
-	$Control/Menu/Play.visible = true
-	$Control/Menu/Resume.visible = false
-	$Control/MoneyLabel.visible = true
+func time_out(ufo_death_count: Dictionary,particle_count : int, money:int) -> void:
+	$Control/StageOutroAnim.build_stage_end(ufo_death_count, particle_count, money)
 
 func _on_menu_button() -> void:
 	if time_left > 0:
@@ -62,10 +58,8 @@ func init() -> void:
 	menu_button.visible = true
 	menu.visible = false
 	menu_shade.visible = false
-	progress_bar.value = 0
-	$Control/Menu/Play.visible = false
-	$Control/Menu/Resume.visible = true
-	$Control/MoneyLabel.visible = false
+	progress_bar.value = 0 #se resetea por ahora
+	$Control/StageOutroAnim.clear_and_hide()
 	pass
 
 func dispose() -> void:
@@ -76,16 +70,6 @@ func dispose() -> void:
 	menu.visible = false
 	menu_shade.visible = false
 	pass
-
-func drain_stage_bar(money) -> int:
-	var tween = create_tween()
-	var value = $Control/StageProgressBar.value
-	var final_money = money + (value * 40)
-	tween.tween_property($Control/StageProgressBar, "value", 0, 2.0)
-	await tween.finished
-	$Control/MoneyLabel.text = str(int(final_money))
-	return final_money
-
 
 func update_time_label(amount) -> void:
 	time_left = amount
