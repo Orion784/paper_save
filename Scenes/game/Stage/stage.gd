@@ -3,7 +3,15 @@ extends Node2D
 class_name Stage
 signal state_change(GameState)
 
+const DURACION_STAGE_TEMPORAL_ARREGLAR : int = 15
+#Elementos
+@export var player : Player
+@export var entity_manager : EntityManager
+@export var particles : Particles
+@export var stage_canvas : StageCanvas
+
 @export var data : DataProfile
+@export var ufo_profile : UfoProfile
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -11,7 +19,7 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(_delta: float) -> void:
-	$StageCanvas.update_time_label($Timer.time_left)
+	stage_canvas.update_time_label($Timer.time_left)
 	hover_on_experience()
 	pass
 
@@ -20,62 +28,68 @@ func init():
 func dispose():
 	$Background.visible = false
 	visible = false
-	$StageCanvas.dispose()
-	$EntityManager.paused = true
-	$EntityManager/Particles.paused = true
-	$EntityManager.clear_ufos()
-	$EntityManager/Particles.clear_particles()
+	stage_canvas.dispose()
+	entity_manager.paused = true
+	particles.paused = true
+	entity_manager.clear_ufos()
+	entity_manager.clear_death_count()
+	particles.clear_particles()
+	particles.clear_death_count()
 	$Timer.stop()
-	#mandar el dinero del stage a la data
-	$"../CanvasLayer/Sprite2D".visible = true
+	$"../CanvasLayer/Sprite2D".visible = true #esto es el mouse???
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
-	
 	pass
 
 func intro_stage() -> void:
-	$Player.can_shoot = false
-	$StageCanvas/Control/StageStartAnim.play()
-	$EntityManager.initial_spawn()
 	visible = true
 	$Background.visible = true
-	$StageCanvas.init()
-	$Player.paused = false
-	$Player.visible = true
 	$Timer.paused = false
-	$EntityManager.paused = false
-	$EntityManager/Particles.paused = false
-	$Player.reset_ammo()
-	$"../CanvasLayer/Sprite2D".visible = false
+	player.paused = false      #cascada para preparar todo
+	player.visible = true
+	player.can_shoot = false
+	player.reset_ammo()
+	entity_manager.paused = false
+	particles.paused = false
+	stage_canvas.init()
+	$StageCanvas/Control/StageStartAnim.play()
+	entity_manager.initial_spawn()
+	
+	$"../CanvasLayer/Sprite2D".visible = false #mouse otra vez
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 
 func start_stage() -> void:
-	$Timer.start(5)
-	$Player.can_shoot = true
-
+	$Timer.start(DURACION_STAGE_TEMPORAL_ARREGLAR)
+	player.can_shoot = true
 
 func _on_timer_timeout() -> void:
-	$StageCanvas.time_out($EntityManager.ufo_death_count,$EntityManager/Particles.particle_count , data.money)
-	$Player.paused = true
-	$Player.visible = false
-	$EntityManager/Particles.paused = true
+	
+	outro_stage()
+	
 	$"../CanvasLayer/Sprite2D".visible = !$"../CanvasLayer/Sprite2D".visible
-	if Input.mouse_mode != Input.MOUSE_MODE_HIDDEN:
+	if Input.mouse_mode != Input.MOUSE_MODE_HIDDEN: #mouse otra vez
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 	pass # Replace with function body.
 
 func outro_stage() -> void:
-	
+	stage_canvas.time_out(
+		entity_manager.ufo_death_count,
+		particles.particle_death_count,
+		data,
+		ufo_profile)
+	player.paused = true
+	player.visible = false
+	particles.paused = true
 	pass
 
 func _on_pause() -> void:
-	$EntityManager.paused = !$EntityManager.paused
+	entity_manager.paused = !entity_manager.paused
 	$Timer.paused = !$Timer.paused
-	$Player.paused = !$Player.paused
-	$EntityManager/Particles.paused = !$EntityManager/Particles.paused
+	player.paused = !player.paused
+	particles.paused = !particles.paused
 	$"../CanvasLayer/Sprite2D".visible = !$"../CanvasLayer/Sprite2D".visible
-	if Input.mouse_mode != Input.MOUSE_MODE_HIDDEN:
+	if Input.mouse_mode != Input.MOUSE_MODE_HIDDEN: #mouse
 		Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	else:
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
@@ -84,13 +98,13 @@ func _on_pause() -> void:
 ####
 
 func shoot_fired(center:Vector2, radius : float, damage: float, ammo:int) -> void:
-	$EntityManager.apply_shoot(center,radius,damage)
-	$StageCanvas.hide_ammo()
+	entity_manager.apply_shoot(center,radius,damage)
+	stage_canvas.hide_ammo()
 	#le decimos a stagecanvas que disminuya el [chamber]
 	pass
 
 func ammo_reset() -> void:
-	$StageCanvas.reset_ammo()
+	stage_canvas.reset_ammo()
 	pass # Replace with function body.
 
 ####
@@ -100,9 +114,14 @@ func on_button_retry() -> void:
 func on_button_shop() -> void:
 	state_change.emit(Enums.GameState.SHOP)
 func experience_gained(amount: float) -> void:
-	$StageCanvas.fill_progress_bar(amount)
+	stage_canvas.fill_progress_bar(amount)
 	pass # Replace with function body.
 func hover_on_experience() -> void :
-	$EntityManager/Particles.check_particles(get_global_mouse_position(), $Player.stats.radius)
+	particles.check_particles(
+		get_global_mouse_position(),
+		player.stats.radius)
 	pass
+
+func set_money(value : int) -> void:
+	data.money = value
 	pass

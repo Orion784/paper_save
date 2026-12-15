@@ -152,7 +152,6 @@ script = ExtResource("3_iedfw")
 
 [node name="Background" type="CanvasLayer" parent="." unique_id=539190627]
 layer = -2
-visible = false
 
 [node name="ColorRect" type="ColorRect" parent="Background" unique_id=1852096254]
 material = SubResource("ShaderMaterial_2ov6r")
@@ -180,7 +179,6 @@ script = ExtResource("5_rmb0i")
 data = NodePath("../Data")
 
 [node name="MenuCanvas" type="CanvasLayer" parent="MainMenu" unique_id=1177897169]
-visible = false
 
 [node name="Control" type="Control" parent="MainMenu/MenuCanvas" unique_id=1940642793]
 layout_mode = 3
@@ -263,7 +261,6 @@ script = ExtResource("10_gnbld")
 data = ExtResource("11_rmb0i")
 
 [node name="ShopCanvas" type="CanvasLayer" parent="Shop" unique_id=426446954]
-visible = false
 
 [node name="Control" type="Control" parent="Shop/ShopCanvas" unique_id=831682384]
 layout_mode = 3
@@ -367,13 +364,17 @@ theme_override_fonts/font = ExtResource("31_2700v")
 theme_override_font_sizes/font_size = 27
 text = "sdgjoijwgoijgaio"
 
-[node name="Stage" type="Node2D" parent="." unique_id=162588584]
+[node name="Stage" type="Node2D" parent="." unique_id=162588584 node_paths=PackedStringArray("player", "entity_manager", "particles", "stage_canvas")]
 script = ExtResource("17_k5vhh")
+player = NodePath("Player")
+entity_manager = NodePath("EntityManager")
+particles = NodePath("EntityManager/Particles")
+stage_canvas = NodePath("StageCanvas")
 data = ExtResource("11_rmb0i")
+ufo_profile = ExtResource("22_mmnmt")
 
 [node name="Background" type="CanvasLayer" parent="Stage" unique_id=652184466]
 layer = -1
-visible = false
 
 [node name="TextureRect2" type="TextureRect" parent="Stage/Background" unique_id=1696225674]
 modulate = Color(0, 0, 0, 1)
@@ -463,10 +464,7 @@ font_size = 32
 
 [node name="Particles" type="Node2D" parent="Stage/EntityManager" unique_id=1607769020]
 script = ExtResource("29_m3b5m")
-data = ExtResource("11_rmb0i")
-color = Color(0.91494375, 0.6539545, 0.9823459, 1)
-merge_count = 4
-merge_distance = 48.0
+color = Color(0.7439383, 0.51581794, 0.9812136, 1)
 
 [node name="AudioManager" type="AudioStreamPlayer2D" parent="Stage/EntityManager/Particles" unique_id=234292079]
 stream = SubResource("AudioStreamRandomizer_2a0ah")
@@ -727,7 +725,7 @@ texture = ExtResource("40_ebejp")
 layout_mode = 2
 theme_override_fonts/font = ExtResource("31_2700v")
 theme_override_font_sizes/font_size = 32
-text = "24x5000"
+text = "holder"
 
 [node name="UfoScore1" type="HBoxContainer" parent="Stage/StageCanvas/Control/StageOutroAnim/Score" unique_id=805880023]
 layout_mode = 2
@@ -841,7 +839,7 @@ script = ExtResource("19_2kyel")
 
 [node name="MainTheme" type="AudioStreamPlayer2D" parent="." unique_id=2052002203]
 stream = ExtResource("40_gnbld")
-volume_db = -5.0
+volume_db = -80.0
 autoplay = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=690640400]
@@ -859,7 +857,6 @@ script = ExtResource("42_vewj5")
 layer = 5
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer2" unique_id=912602946]
-visible = false
 material = SubResource("ShaderMaterial_4tnyi")
 anchors_preset = 15
 anchor_right = 1.0

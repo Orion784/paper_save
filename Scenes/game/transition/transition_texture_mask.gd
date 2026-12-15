@@ -39,6 +39,7 @@ var _tween: Tween
 # ===================================================
 # INITIALIZATION
 # ===================================================
+
 func _ready() -> void:
 	size = get_viewport_rect().size
 	z_index = 1000 # Ensure the transition is on top of other UI elements

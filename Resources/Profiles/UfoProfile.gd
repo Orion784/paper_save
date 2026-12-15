@@ -15,16 +15,17 @@ class_name UfoProfile
 @export var UFO_EXPERIENCE: float 
 
 @export var normal: Dictionary ={
-	"size": 1,
+	"size": 1, #multiplicador de tamaño
 	"radius": 24, #24 en un dibujo de 64x64
-	"movement" : "normal",
-	"hp" : 1,
-	"experience" : 1,
-	"velocity" : 122,
-	"color" : "blue",
-	"prob" : 1.0,
-	"initial_position" : "normal",
-	"type": "normal"
+	"movement" : "normal", #patron de movimiento
+	"hp" : 1, #dañoq ue aguanta
+	"experience" : 5, #particulas que suelta
+	"value" : 500, #valor individual de la nave
+	"velocity" : 122, #velocidad
+	"color" : "blue", #color 
+	"prob" : 1.0, #probabilidad de aparecer
+	"initial_position" : "normal", #patron de aparicion 
+	"type": "normal" #nombre del tipo
 }
 
 var small_one: Dictionary = {

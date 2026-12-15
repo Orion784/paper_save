@@ -10,9 +10,11 @@ var paused: bool = true
 var ufo_death_count : Dictionary = {
 	"normal" = 0
 }
+func clear_death_count() -> void:
+	for value in ufo_death_count:
+		ufo_death_count[value] = 0
 #@onready var play_area : Rect2 = get_viewport().get_visible_rect() #MAl, ajustarlo
 @onready var play_area : Rect2 = Rect2(0, 0, 1280, 625)
-@onready var inner: Rect2 = play_area.grow(-stats.UFO_RADIUS) #bordea la zona para que no haya errores
 @onready var multimesh: MultiMesh = $MultiMeshInstance2D.multimesh
 @onready var damage_label: DamageNumbers = $DamageLabel
 @onready var timer: float = stats.SPAWN_TIMER
@@ -44,7 +46,8 @@ var positions: PackedVector2Array
 var velocities: PackedVector2Array
 var health: PackedInt32Array
 var experience: PackedFloat32Array
-var size: PackedFloat32Array
+var size: PackedFloat32Array             # multiplicador visual (1.0, 1.5, 0.5...)
+var radius: PackedFloat32Array           # radio en píxeles para las distancias
 var movements: Array
 var colors: Array[String]
 var types: Array[String]
@@ -86,7 +89,8 @@ func spawn_ufo(ufo:Dictionary) -> bool:
 	birth_timers[i] = BIRTH_TIME
 	bounce_timers[i] = 0.0        # NUEVO
 	stun_timers[i] = BIRTH_TIME   # quieto y vibrando mientras nace
-	size[i] = ufo["size"] #no hace nada
+	size[i] = ufo["size"]         # escala de la imagen
+	radius[i] = ufo["radius"]     # bordes y disparos
 	experience[i] = ufo["experience"] #no hace nada
 	movements[i] = ufo["movement"] #para update movement
 	colors[i] = ufo["color"] #ya sirve
@@ -137,6 +141,7 @@ func init_pool() -> bool:
 	health.resize(stats.MAX_UFOS)
 	experience.resize(stats.MAX_UFOS)
 	size.resize(stats.MAX_UFOS)
+	radius.resize(stats.MAX_UFOS)
 	movements.resize(stats.MAX_UFOS)
 	colors.resize(stats.MAX_UFOS)
 	types.resize(stats.MAX_UFOS)
@@ -153,7 +158,7 @@ func setup_multimesh() -> void:
 	multimesh.visible_instance_count = 0
 #func initial_spawn() -> void:
 	#for i in stats.MAX_INITIAL_UFOS:
-		#spawn_ufo(inner.position + Vector2(randf(), randf()) * inner.size)
+		#spawn_ufo(stats.normal)
 	#pass
 
 func initial_spawn() -> void: #este esta muy bien
@@ -161,16 +166,18 @@ func initial_spawn() -> void: #este esta muy bien
 		spawn_ufo(stats.normal)
 	pass
 func update_movement(delta: float) -> void:
-	var min_x: float = play_area.position.x + stats.UFO_RADIUS
-	var max_x: float = play_area.end.x - stats.UFO_RADIUS
-	var min_y: float = play_area.position.y + stats.UFO_RADIUS
-	var max_y: float = play_area.end.y - stats.UFO_RADIUS
-	var despawn_x: float = stats.UFO_RADIUS * 2.0
-
 	for i in range(active_count - 1, -1, -1):
 		if stun_timers[i] > 0.0:
 			stun_timers[i] -= delta
 			continue
+
+		#Los limites dependen del radio de cada UFO
+		var r: float = radius[i]
+		var min_x: float = play_area.position.x + r
+		var max_x: float = play_area.end.x - r
+		var min_y: float = play_area.position.y + r
+		var max_y: float = play_area.end.y - r
+		var despawn_x: float = r * 2.0
 
 		var pos: Vector2 = positions[i] + velocities[i] * delta
 		var vel: Vector2 = velocities[i]
@@ -305,6 +312,7 @@ func sync_multimesh() -> void:
 
 		var diminish: float = 1.0 - fade_progress   # se encoge al morir, crece al nacer
 		diminish *= bounce_scale(bounce_timers[i])  # NUEVO: rebote al recibir daño
+		diminish *= size[i]                         # escala propia del UFO
 		#envia datos para el dibujo
 		multimesh.set_instance_transform_2d(i, Transform2D(angle, Vector2(1, -1) * diminish, 0.0, draw_pos))
 
@@ -316,16 +324,15 @@ func sync_multimesh() -> void:
 
 #Funciones de juego
 
-func apply_shoot(center : Vector2, radius : float, damage: int) -> void:
-	var hit_distance = intersection(radius)
+func apply_shoot(center : Vector2, shot_radius : float, damage: int) -> void:
 	for i in range(active_count - 1, -1, -1):
 		if health[i] <= 0 or birth_timers[i] > 0.0:
 			continue   # muriendo o naciendo, no se golpea
-		if distance(center, positions[i]) <= hit_distance:
+		if distance(center, positions[i]) <= intersection(shot_radius, radius[i]):
 			health[i] -= damage
 			flash_timers[i] = HIT_FLASH_TIME
 			pendulum_boosts[i] = PENDULUM_HIT_BOOST   # nuevo: el péndulo se acelera de golpe
-			damage_label.spawn(positions[i] + Vector2(0, -radius), damage)
+			damage_label.spawn(positions[i] + Vector2(0, -shot_radius), damage)
 			if health[i] <= 0:
 				death_timers[i] = DEATH_TIME
 				stun_timers[i] = DEATH_TIME   # quieto (y vibrando) mientras muere
@@ -344,6 +351,7 @@ func remove_ufo(i: int) -> void:
 	health[i] = health[last]
 	experience[i] = experience[last]
 	size[i] = size[last]
+	radius[i] = radius[last]
 	movements[i] = movements[last]
 	colors[i] = colors[last]
 	types[i] = types[last]
@@ -363,8 +371,8 @@ func distance(p1 : Vector2, p2 : Vector2) -> float:
 	var n : float
 	n = (p1.x - p2.x)**2 + (p1.y - p2.y)**2
 	return n
-func intersection(radius:float) -> float:
-	return (radius + stats.UFO_RADIUS)**2
+func intersection(shot_radius: float, ufo_radius: float) -> float:
+	return (shot_radius + ufo_radius)**2
 #Trucazo de pitagoras para no calcular la raiz cuadrada
 # sqr(a^2 + b^2) = c  Es lo mismo que (a^2 + b^2) = c^2
 #la distancia y la interseccion estan elevadas al cuadrado

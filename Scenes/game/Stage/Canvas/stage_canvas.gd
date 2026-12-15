@@ -1,5 +1,7 @@
 extends CanvasLayer
 
+class_name StageCanvas
+
 @export var time_label : Label
 @export var progress_bar : ProgressBar 
 @export var menu : TextureRect
@@ -41,8 +43,9 @@ func show_time_left(_delta) -> void :
 	time_label.text = str(snapped(time_left, 0.01))
 	pass
 
-func time_out(ufo_death_count: Dictionary,particle_count : int, money:int) -> void:
-	$Control/StageOutroAnim.build_stage_end(ufo_death_count, particle_count, money)
+func time_out(ufo_death_count: Dictionary,particle_death_count : Dictionary, data:DataProfile, ufo_profile : UfoProfile) -> void:
+	$Control/StageOutroAnim.build_stage_end(ufo_death_count, particle_death_count, data, ufo_profile)
+	
 
 func _on_menu_button() -> void:
 	if time_left > 0:

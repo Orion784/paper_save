@@ -1,22 +1,22 @@
 extends Control
 
+var tween: Tween
 
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	$Label.text = "5"
 
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	$Label.text = str(int($Timer.time_left) + 1)
-	pass
-
-func play()-> void:
-	self.visible = true
+func play() -> void:
+	visible = true
 	$Timer.start(3.3)
-	self.set_process(true)
-	pass
+
+	if tween:
+		tween.kill() # evita que se solapen si llamas a play() otra vez
+
+	tween = create_tween()
+	tween.tween_method(_actualizar_label, 6.3, 0.0, 3.3)
+
+func _actualizar_label(valor: float) -> void:
+	$Label.text = str(maxi(ceili(valor), 1))
 
 func _on_timer_timeout() -> void:
-	self.visible = false
-	self.set_process(false)
+	visible = false
