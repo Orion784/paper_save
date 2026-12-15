@@ -29,14 +29,15 @@
 [ext_resource type="Shader" uid="uid://de0td81qtux1y" path="res://Scenes/game/UI/Shaders/ufo_sprite.gdshader" id="21_jodyk"]
 [ext_resource type="Script" uid="uid://btbqpv5mumxr3" path="res://Scenes/game/Stage/entity_manager.gd" id="22_2o5js"]
 [ext_resource type="Texture2D" uid="uid://drs73oqq7s7ma" path="res://Assets/mira_conectada_512.png" id="22_4tnyi"]
-[ext_resource type="Texture2D" uid="uid://upt47mu43f0g" path="res://Assets/UFOS/textura del atlas.png" id="22_jodyk"]
 [ext_resource type="Resource" uid="uid://cj71ctl71rr6b" path="res://Resources/Profiles/UfoProfile.tres" id="22_mmnmt"]
 [ext_resource type="PackedScene" uid="uid://dhcccgfi4g0ln" path="res://Scenes/game/UI/CustomUI/TweenAnim/TweenAnim.tscn" id="23_4tnyi"]
 [ext_resource type="Texture2D" uid="uid://cehmceboyf8hi" path="res://Assets/anillo_fino_completo.png" id="24_m3b5m"]
 [ext_resource type="FontFile" uid="uid://c5pdyt8k2ko6q" path="res://Assets/misc/Hey Comic.ttf" id="24_tawbq"]
 [ext_resource type="Script" uid="uid://b14bd117adk2r" path="res://Scenes/game/Stage/damage_label.gd" id="27_4tnyi"]
+[ext_resource type="Texture2D" uid="uid://55xmefdv4iin" path="res://Assets/UFOS/ufo_silueta_blanca.png" id="28_uqyo0"]
 [ext_resource type="Script" uid="uid://y7apnnayiqu8" path="res://Scenes/game/Stage/particles.gd" id="29_m3b5m"]
 [ext_resource type="AudioStream" uid="uid://ccitejh8s6wk6" path="res://Assets/sound effects/UI SFX_FEEDBACK_Woop.ogg" id="30_5a7di"]
+[ext_resource type="Texture2D" uid="uid://cy7w00xt5l8vv" path="res://Assets/UFOS/ufo_blanco_negro.png" id="30_66hsw"]
 [ext_resource type="Script" uid="uid://bc1w8xkm34go6" path="res://Scenes/game/Stage/Canvas/stage_canvas.gd" id="30_dlowu"]
 [ext_resource type="FontFile" uid="uid://b7633adwlstvg" path="res://Assets/misc/upheavtt.ttf" id="31_2700v"]
 [ext_resource type="Texture2D" uid="uid://dgcdiu7aw842j" path="res://Assets/misc/bala.png" id="32_2700v"]
@@ -105,8 +106,7 @@ mesh = SubResource("QuadMesh_duc3a")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jodyk"]
 shader = ExtResource("21_jodyk")
-shader_parameter/frame_count = 3.0
-shader_parameter/flash_color = Color(1, 1, 1, 1)
+shader_parameter/contorno = ExtResource("30_66hsw")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_2a0ah"]
 random_pitch = 1.0594631
@@ -140,6 +140,7 @@ shader_parameter/mask_strength = 0.3
 
 [node name="Game" type="Node2D" unique_id=1666873034 node_paths=PackedStringArray("state_node")]
 script = ExtResource("1_2700v")
+opening_state = 2
 state_node = [NodePath("MainMenu"), NodePath("Shop"), NodePath("Stage")]
 
 [node name="Data" type="Node2D" parent="." unique_id=1750733494]
@@ -450,12 +451,12 @@ stats = ExtResource("22_mmnmt")
 modulate = Color(0, 0, 0, 0.49411765)
 position = Vector2(0, 7)
 multimesh = SubResource("MultiMesh_68wwg")
-texture = ExtResource("21_68wwg")
+texture = ExtResource("28_uqyo0")
 
 [node name="MultiMeshInstance2D" type="MultiMeshInstance2D" parent="Stage/EntityManager" unique_id=1625249083]
 material = SubResource("ShaderMaterial_jodyk")
 multimesh = SubResource("MultiMesh_68wwg")
-texture = ExtResource("22_jodyk")
+texture = ExtResource("28_uqyo0")
 
 [node name="DamageLabel" type="Node2D" parent="Stage/EntityManager" unique_id=842094779]
 script = ExtResource("27_4tnyi")

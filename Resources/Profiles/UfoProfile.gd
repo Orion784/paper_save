@@ -18,7 +18,7 @@ class_name UfoProfile
 	"size": 1, #multiplicador de tamaño
 	"radius": 24, #24 en un dibujo de 64x64
 	"movement" : "normal", #patron de movimiento
-	"hp" : 1, #dañoq ue aguanta
+	"hp" : 4, #dañoq ue aguanta
 	"experience" : 5, #particulas que suelta
 	"value" : 500, #valor individual de la nave
 	"velocity" : 122, #velocidad

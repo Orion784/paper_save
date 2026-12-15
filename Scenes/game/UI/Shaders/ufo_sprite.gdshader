@@ -1,19 +1,45 @@
 shader_type canvas_item;
 
-uniform float frame_count = 3.0;
-uniform vec3 flash_color : source_color = vec3(1.0);
+// Textura del contorno y trazos interiores (misma medida que la del color plano)
+uniform sampler2D contorno : filter_nearest;
 
-varying float v_flash;
-varying float v_fade;
+varying float valor;
+varying float flash;
+varying float fade;
 
 void vertex() {
-	UV.y = (UV.y + INSTANCE_CUSTOM.x) / frame_count;
-	v_flash = INSTANCE_CUSTOM.y;
-	v_fade = INSTANCE_CUSTOM.z;
+	valor = INSTANCE_CUSTOM.r * 100.0;   // porcentaje de daño
+	flash = INSTANCE_CUSTOM.g;
+	fade = INSTANCE_CUSTOM.b;
 }
 
 void fragment() {
-	vec4 tex = texture(TEXTURE, UV);
-	float f = v_flash * v_flash;
-	COLOR = vec4(mix(tex.rgb, flash_color, f), tex.a * (1.0 - v_fade));
+	vec3 azul     = vec3(0.20, 0.68, 0.96); // azul cielo vibrante
+	vec3 verde    = vec3(0.22, 0.72, 0.25); // verde intenso
+	vec3 amarillo = vec3(0.96, 0.80, 0.15); // amarillo dorado fuerte
+	vec3 rojo     = vec3(0.88, 0.18, 0.18); // rojo vivo
+
+	vec3 color;
+	if (valor <= 25.0) {
+		color = mix(azul, verde, valor / 25.0);
+	} else if (valor <= 50.0) {
+		color = mix(verde, amarillo, (valor - 25.0) / 25.0);
+	} else {
+		color = mix(amarillo, rojo, (valor - 50.0) / 50.0);
+	}
+	color = mix(color, vec3(1.0), flash);
+
+	// Se pone el contorno encima del color plano, en el mismo dibujo
+	vec4 linea = texture(contorno, UV);
+
+	// Sin vida (daño al 100%), el contorno desaparece
+	if (valor >= 99.99) {
+		linea.a = 0.0;
+	}
+
+	float relleno_a = COLOR.a * (1.0 - linea.a);
+	float alfa = linea.a + relleno_a;
+	vec3 final_rgb = (linea.rgb * linea.a + color * relleno_a) / max(alfa, 0.001);
+
+	COLOR = vec4(final_rgb, alfa * (1.0 - fade));
 }
