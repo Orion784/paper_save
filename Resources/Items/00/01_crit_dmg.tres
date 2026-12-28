@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3 uid="uid://udladfgfbdf1"]
+
+[ext_resource type="Resource" uid="uid://dyta4aqu6t53i" path="res://Resources/Profiles/DataProfile.tres" id="1_qdb31"]
+[ext_resource type="Texture2D" uid="uid://mn1bqo4i7lly" path="res://Assets/AI ASSETS/dano_critico.png" id="1_rsa7i"]
+[ext_resource type="Script" uid="uid://b3dhpo8xsypk6" path="res://Resources/Items/00/01_crit_dmg.gd" id="2_xf65f"]
+[ext_resource type="Resource" uid="uid://cdlexgvh0uyf7" path="res://Resources/Profiles/PlayerProfile.tres" id="3_rq2mm"]
+[ext_resource type="Resource" uid="uid://cj71ctl71rr6b" path="res://Resources/Profiles/UfoProfile.tres" id="5_x7sms"]
+
+[resource]
+script = ExtResource("2_xf65f")
+icon = ExtResource("1_rsa7i")
+prices = Array[int]([100, 100, 100])
+player_profile = ExtResource("3_rq2mm")
+data_profile = ExtResource("1_qdb31")
+ufo_profile = ExtResource("5_x7sms")

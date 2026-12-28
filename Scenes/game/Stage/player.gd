@@ -26,9 +26,9 @@ func _process(_delta: float) -> void:
 			$Sprite2D.rotation = 0
 		#update_damage(_delta)
 
-func damage_output() -> float:
+func damage_output() -> int:
 	if randf() <= stats.crit_chance:
-		return stats.base_damage*stats.crit_damage
+		return int(stats.base_damage*stats.crit_damage)
 	else:
 		return stats.base_damage #se envia el rango, el daño, el multiplicador
 

@@ -17,12 +17,15 @@
 [ext_resource type="Script" uid="uid://bxwu83hpm1478" path="res://Scenes/game/transition/transition_texture_mask.gd" id="13_ii7ab"]
 [ext_resource type="PackedScene" uid="uid://rb4tbxslpx6e" path="res://Scenes/game/UI/CustomUI/Sticker/sticker.tscn" id="15_2700v"]
 [ext_resource type="Texture2D" uid="uid://bqinyim4vclfc" path="res://Assets/papel/flecha correjidar 2.png" id="15_tvnbm"]
-[ext_resource type="Resource" uid="uid://bmr1ap3f0khrl" path="res://Resources/Items/01_reload.tres" id="16_66hsw"]
+[ext_resource type="Resource" uid="uid://bmr1ap3f0khrl" path="res://Resources/Items/00/01_reload.tres" id="16_66hsw"]
 [ext_resource type="Script" uid="uid://coghiw17ea507" path="res://Scenes/game/UI/CustomUI/Stickersheet/sticker_stack.gd" id="16_68wwg"]
+[ext_resource type="Resource" uid="uid://lmf0y5nar2ex" path="res://Resources/Items/01/big_one.tres" id="17_88pkc"]
 [ext_resource type="Script" uid="uid://c06je4lm702s7" path="res://Scenes/game/Stage/stage.gd" id="17_k5vhh"]
-[ext_resource type="Resource" uid="uid://bcyn0btg2vy2l" path="res://Resources/Items/01_crit_chance.tres" id="17_ww8vv"]
+[ext_resource type="Resource" uid="uid://bcyn0btg2vy2l" path="res://Resources/Items/00/01_crit_chance.tres" id="17_ww8vv"]
 [ext_resource type="Texture2D" uid="uid://bmjiaw68k15aq" path="res://Assets/papel/paper2.png" id="18_68wwg"]
+[ext_resource type="Resource" uid="uid://udladfgfbdf1" path="res://Resources/Items/00/01_crit_dmg.tres" id="18_72k83"]
 [ext_resource type="Texture2D" uid="uid://c6aved8w50823" path="res://Assets/papel/flecha correjidar.png" id="18_mmnmt"]
+[ext_resource type="Resource" uid="uid://b0tvd8kevn1x" path="res://Resources/Items/01/fast_one.tres" id="18_mn3ph"]
 [ext_resource type="Script" uid="uid://qvr7thrqfid2" path="res://Scenes/game/transition/bloqueador_xd.gd" id="19_2kyel"]
 [ext_resource type="Texture2D" uid="uid://bm6x2vtd5v32e" path="res://Assets/misc/larg.jpeg" id="19_btxna"]
 [ext_resource type="Script" uid="uid://cq5yspaqjkqs8" path="res://Scenes/game/Stage/player.gd" id="19_vewj5"]
@@ -303,6 +306,70 @@ modulate = Color(1, 1, 0.7411765, 1)
 layout_mode = 2
 offset_transform_enabled = true
 
+[node name="Stickers" type="TextureRect" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet1" unique_id=1271796990]
+layout_mode = 2
+
+[node name="Sticker" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet1/Stickers" unique_id=1302394940 instance=ExtResource("15_2700v")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 84.0
+offset_top = 417.0
+offset_right = 148.0
+offset_bottom = 481.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Sticker2" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet1/Stickers" unique_id=959143583 instance=ExtResource("15_2700v")]
+visible = false
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 266.0
+offset_top = 354.0
+offset_right = 330.0
+offset_bottom = 418.0
+grow_horizontal = 1
+grow_vertical = 1
+item = ExtResource("16_66hsw")
+
+[node name="Sticker3" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet1/Stickers" unique_id=805917797 instance=ExtResource("15_2700v")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 290.0
+offset_top = 141.0
+offset_right = 354.0
+offset_bottom = 205.0
+grow_horizontal = 1
+grow_vertical = 1
+item = ExtResource("17_88pkc")
+
+[node name="Sticker4" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet1/Stickers" unique_id=1440901475 instance=ExtResource("15_2700v")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 95.0
+offset_top = 300.0
+offset_right = 159.0
+offset_bottom = 364.0
+grow_horizontal = 1
+grow_vertical = 1
+item = ExtResource("18_mn3ph")
+
 [node name="Sheet0" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets" unique_id=1278150484 instance=ExtResource("13_2kyel")]
 layout_mode = 2
 offset_transform_enabled = true
@@ -310,17 +377,17 @@ offset_transform_enabled = true
 [node name="Stickers" type="TextureRect" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0" unique_id=1219237253]
 layout_mode = 2
 
-[node name="Sticker" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers" unique_id=1302394940 instance=ExtResource("15_2700v")]
+[node name="Sticker" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers" unique_id=18471791 instance=ExtResource("15_2700v")]
 layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 91.0
-offset_top = 183.0
-offset_right = 155.0
-offset_bottom = 247.0
+offset_left = 56.0
+offset_top = 162.0
+offset_right = 120.0
+offset_bottom = 226.0
 grow_horizontal = 1
 grow_vertical = 1
 
@@ -331,10 +398,10 @@ anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 260.0
-offset_top = 191.0
-offset_right = 324.0
-offset_bottom = 255.0
+offset_left = 224.0
+offset_top = 210.0
+offset_right = 288.0
+offset_bottom = 274.0
 grow_horizontal = 1
 grow_vertical = 1
 item = ExtResource("16_66hsw")
@@ -346,10 +413,10 @@ anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 84.0
-offset_top = 297.0
-offset_right = 148.0
-offset_bottom = 361.0
+offset_left = 344.0
+offset_top = 179.0
+offset_right = 408.0
+offset_bottom = 243.0
 grow_horizontal = 1
 grow_vertical = 1
 item = ExtResource("17_ww8vv")
@@ -361,13 +428,13 @@ anchor_left = 0.0
 anchor_top = 0.0
 anchor_right = 0.0
 anchor_bottom = 0.0
-offset_left = 251.0
+offset_left = 95.0
 offset_top = 300.0
-offset_right = 315.0
+offset_right = 159.0
 offset_bottom = 364.0
 grow_horizontal = 1
 grow_vertical = 1
-item = ExtResource("17_ww8vv")
+item = ExtResource("18_72k83")
 
 [node name="Arrow2" parent="Shop/ShopCanvas/Control/HBoxContainer" unique_id=1315038082 node_paths=PackedStringArray("container") instance=ExtResource("5_hy3pq")]
 layout_mode = 2
@@ -921,6 +988,8 @@ mouse_filter = 2
 [connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/Arrow1" to="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets" method="move_front"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers/Sticker" to="Shop" method="refresh_money"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers/Sticker2" to="Shop" method="refresh_money"]
+[connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers/Sticker3" to="Shop" method="refresh_money"]
+[connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers/Sticker4" to="Shop" method="refresh_money"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/Arrow2" to="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets" method="move_behind"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/VBoxContainer/Ready" to="Shop" method="_on_button_ready"]
 [connection signal="pressed" from="Shop/ShopCanvas/Control/Back" to="Shop" method="_on_button_back"]

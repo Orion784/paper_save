@@ -3,7 +3,7 @@
 [ext_resource type="Resource" uid="uid://dyta4aqu6t53i" path="res://Resources/Profiles/DataProfile.tres" id="1_41u3a"]
 [ext_resource type="Texture2D" uid="uid://dgvv2ca5oiwn" path="res://Assets/AI ASSETS/prob_critico.png" id="2_i5kvi"]
 [ext_resource type="Resource" uid="uid://cdlexgvh0uyf7" path="res://Resources/Profiles/PlayerProfile.tres" id="3_elkm8"]
-[ext_resource type="Script" uid="uid://b6sw5se02mlf6" path="res://Resources/Items/01_crit_chance.gd" id="4_65m1d"]
+[ext_resource type="Script" uid="uid://b6sw5se02mlf6" path="res://Resources/Items/00/01_crit_chance.gd" id="4_65m1d"]
 [ext_resource type="Resource" uid="uid://cj71ctl71rr6b" path="res://Resources/Profiles/UfoProfile.tres" id="5_55lq3"]
 
 [resource]

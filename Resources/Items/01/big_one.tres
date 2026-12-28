@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://lmf0y5nar2ex"]
+
+[ext_resource type="Script" uid="uid://csciali642egy" path="res://Resources/Items/01/big_one.gd" id="1_rjpbq"]
+[ext_resource type="Resource" uid="uid://dyta4aqu6t53i" path="res://Resources/Profiles/DataProfile.tres" id="1_wb43b"]
+[ext_resource type="Texture2D" uid="uid://d4mr1rp2kypcr" path="res://Assets/AI ASSETS/iconos_ufos_64x64/ufo_gordo_lento.png" id="2_7pwsp"]
+[ext_resource type="Resource" uid="uid://cdlexgvh0uyf7" path="res://Resources/Profiles/PlayerProfile.tres" id="3_t1176"]
+[ext_resource type="Resource" uid="uid://cj71ctl71rr6b" path="res://Resources/Profiles/UfoProfile.tres" id="5_48uvs"]
+
+[resource]
+script = ExtResource("1_rjpbq")
+name = "big one"
+description = "asd"
+icon = ExtResource("2_7pwsp")
+prices = Array[int]([0, 0, 0])
+player_profile = ExtResource("3_t1176")
+data_profile = ExtResource("1_wb43b")
+ufo_profile = ExtResource("5_48uvs")

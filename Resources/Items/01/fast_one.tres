@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://b0tvd8kevn1x"]
+
+[ext_resource type="Resource" uid="uid://dyta4aqu6t53i" path="res://Resources/Profiles/DataProfile.tres" id="1_n6r8e"]
+[ext_resource type="Script" uid="uid://y6usr8jwegwi" path="res://Resources/Items/01/fast_one.gd" id="1_x3tw2"]
+[ext_resource type="Texture2D" uid="uid://djnmn8vxl5bfl" path="res://Assets/AI ASSETS/iconos_ufos_64x64/ufo_enano_veloz.png" id="2_5vdg0"]
+[ext_resource type="Resource" uid="uid://cdlexgvh0uyf7" path="res://Resources/Profiles/PlayerProfile.tres" id="3_tpqo1"]
+[ext_resource type="Resource" uid="uid://cj71ctl71rr6b" path="res://Resources/Profiles/UfoProfile.tres" id="5_xgi0a"]
+
+[resource]
+script = ExtResource("1_x3tw2")
+name = "fast one"
+description = "sube la prob"
+icon = ExtResource("2_5vdg0")
+prices = Array[int]([0, 0, 0])
+player_profile = ExtResource("3_tpqo1")
+data_profile = ExtResource("1_n6r8e")
+ufo_profile = ExtResource("5_xgi0a")
