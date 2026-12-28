@@ -1,6 +1,8 @@
 extends Node2D
 class_name Particles
 
+signal experience_gained(value : int)
+
 var particle_death_count: Dictionary = {
 	"particle1" = 0,
 	"particle2" = 0,
@@ -14,12 +16,14 @@ func clear_death_count() -> void:
 # Si varias del mismo nivel quedan muy cerca, se fusionan en una sola.
 # Hay 3 niveles: normal -> fusionada (dorada) -> doble fusión (blanca).
 # Cuando la mira pasa por encima, suena el sonido y vuelan (acelerando) hacia
-# un punto fijo de la pantalla (arriba en el centro) y al llegar se recolectan.
+# un punto fijo de la pantalla (arriba en el centro) y al llegar se recolectan,
+# emitiendo experience_gained con la experiencia según su nivel.
 # Uso: death_particles.burst_at(posicion_donde_murio, experiencia)
 #      death_particles.check_particles(posicion_mira, radio_mira)
 #      death_particles.paused = true       (bloquea la recolección)
 #      death_particles.clear_particles()   (elimina todas)
 #      death_particles.particle_death_count  (cuántas se recolectaron de cada nivel)
+#      death_particles.experience_gained.connect(funcion)  (recibe la experiencia)
 
 @export var data: DataProfile
 @export var texture: Texture2D   # opcional: si está vacío se dibujan cuadraditos
@@ -46,6 +50,9 @@ const LEVEL_WHITE: int = 2   # nivel máximo: ya no se fusiona más
 
 # Clave del contador para cada nivel (el índice es el nivel)
 const DEATH_KEYS: Array[String] = ["particle1", "particle2", "particle3"]
+
+# Experiencia que da cada nivel (el índice es el nivel)
+const EXPERIENCE_VALUES: Array[int] = [1, 4, 12]
 
 # Área visible dentro de la cual deben quedarse las partículas
 const BOUNDS: Rect2 = Rect2(0, 0, 1280, 625)
@@ -127,6 +134,7 @@ func _process(delta: float) -> void:
 	var target: Vector2 = get_target()
 	var any_active: bool = false
 	var any_stopped: bool = false
+	var arrived: Array[int] = []   # experiencia de las que llegaron en este frame
 
 	# Recorrido inverso porque remove_particle hace swap con la última
 	for i in range(active_count - 1, -1, -1):
@@ -135,8 +143,10 @@ func _process(delta: float) -> void:
 			fly_speeds[i] += FLY_ACCEL * delta
 			positions[i] = positions[i].move_toward(target, fly_speeds[i] * delta)
 			if positions[i].distance_squared_to(target) <= ARRIVE_DISTANCE * ARRIVE_DISTANCE:
-				# Contar la recolección ANTES de eliminarla (el swap cambia el índice i)
-				particle_death_count[DEATH_KEYS[levels[i]]] += 1
+				# Guardar el nivel ANTES de eliminarla (el swap cambia el índice i)
+				var level: int = levels[i]
+				particle_death_count[DEATH_KEYS[level]] += 1
+				arrived.append(EXPERIENCE_VALUES[level])
 				remove_particle(i)
 			else:
 				any_active = true
@@ -187,6 +197,11 @@ func _process(delta: float) -> void:
 	# Cuando todas están quietas y ninguna vuela, no hace falta seguir procesando
 	if not any_active:
 		set_process(false)
+
+	# Se emite al final, con el recorrido ya terminado: así quien reciba la señal
+	# puede llamar a burst_at() o clear_particles() sin romper nada
+	for value in arrived:
+		experience_gained.emit(value)
 
 
 # Junta las partículas quietas del mismo nivel que están muy cerca entre sí.

@@ -4,6 +4,7 @@ enum GameState {MAIN, SHOP, STAGE}
 
 enum ShadowSize {SMALL, MEDIUM ,LARGE}
 
+enum Ufos {NORMAL, SMALL_ONE, BIG_ONE}
 # Instanciamos el objeto RNG
 var rng = RandomNumberGenerator.new()
 

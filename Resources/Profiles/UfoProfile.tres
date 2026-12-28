@@ -5,12 +5,14 @@
 [resource]
 script = ExtResource("1_tejoi")
 MAX_UFOS = 2000
-MAX_INITIAL_UFOS = 150
+MAX_INITIAL_UFOS = 30
 SPAWN_RATE = 0.25
-SPAWN_TIMER = 4.0
+SPAWN_TIMER = 2.0
 SPAWN_PACK = 5
 UFO_SPEED = 122.0
 UFO_HEALTH = 3
 UFO_RADIUS = 24.0
 UFO_EXPERIENCE = 10.0
+UFOS = null
+name = null
 metadata/_custom_type_script = "uid://bydn5d2rf3gmi"

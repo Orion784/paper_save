@@ -39,6 +39,12 @@ func fill_progress_bar(amount:float) -> void:
 	progress_bar.value += amount
 	pass
 
+func get_progress_bar_value() -> float:
+	return $Control/StageProgressBar.value
+
+func set_progress_bar_max_value(value: int) -> void:
+	progress_bar.max_value = value
+
 func show_time_left(_delta) -> void :
 	time_label.text = str(snapped(time_left, 0.01))
 	pass
@@ -54,14 +60,15 @@ func _on_menu_button() -> void:
 		pause.emit()
 	pass # Replace with function body.
 
-func init() -> void:
+func init(level: int) -> void:
 	self.visible = true
 	time_label.visible = true
 	progress_bar.visible = true
 	menu_button.visible = true
 	menu.visible = false
 	menu_shade.visible = false
-	progress_bar.value = 0 #se resetea por ahora
+	progress_bar.value = 0
+	progress_bar.max_value = level
 	$Control/StageOutroAnim.clear_and_hide()
 	pass
 

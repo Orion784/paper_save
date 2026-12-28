@@ -17,8 +17,10 @@
 [ext_resource type="Script" uid="uid://bxwu83hpm1478" path="res://Scenes/game/transition/transition_texture_mask.gd" id="13_ii7ab"]
 [ext_resource type="PackedScene" uid="uid://rb4tbxslpx6e" path="res://Scenes/game/UI/CustomUI/Sticker/sticker.tscn" id="15_2700v"]
 [ext_resource type="Texture2D" uid="uid://bqinyim4vclfc" path="res://Assets/papel/flecha correjidar 2.png" id="15_tvnbm"]
+[ext_resource type="Resource" uid="uid://bmr1ap3f0khrl" path="res://Resources/Items/01_reload.tres" id="16_66hsw"]
 [ext_resource type="Script" uid="uid://coghiw17ea507" path="res://Scenes/game/UI/CustomUI/Stickersheet/sticker_stack.gd" id="16_68wwg"]
 [ext_resource type="Script" uid="uid://c06je4lm702s7" path="res://Scenes/game/Stage/stage.gd" id="17_k5vhh"]
+[ext_resource type="Resource" uid="uid://bcyn0btg2vy2l" path="res://Resources/Items/01_crit_chance.tres" id="17_ww8vv"]
 [ext_resource type="Texture2D" uid="uid://bmjiaw68k15aq" path="res://Assets/papel/paper2.png" id="18_68wwg"]
 [ext_resource type="Texture2D" uid="uid://c6aved8w50823" path="res://Assets/papel/flecha correjidar.png" id="18_mmnmt"]
 [ext_resource type="Script" uid="uid://qvr7thrqfid2" path="res://Scenes/game/transition/bloqueador_xd.gd" id="19_2kyel"]
@@ -140,7 +142,7 @@ shader_parameter/mask_strength = 0.3
 
 [node name="Game" type="Node2D" unique_id=1666873034 node_paths=PackedStringArray("state_node")]
 script = ExtResource("1_2700v")
-opening_state = 2
+opening_state = 1
 state_node = [NodePath("MainMenu"), NodePath("Shop"), NodePath("Stage")]
 
 [node name="Data" type="Node2D" parent="." unique_id=1750733494]
@@ -180,6 +182,7 @@ script = ExtResource("5_rmb0i")
 data = NodePath("../Data")
 
 [node name="MenuCanvas" type="CanvasLayer" parent="MainMenu" unique_id=1177897169]
+visible = false
 
 [node name="Control" type="Control" parent="MainMenu/MenuCanvas" unique_id=1940642793]
 layout_mode = 3
@@ -301,7 +304,6 @@ layout_mode = 2
 offset_transform_enabled = true
 
 [node name="Sheet0" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets" unique_id=1278150484 instance=ExtResource("13_2kyel")]
-modulate = Color(1, 0.8980392, 1, 1)
 layout_mode = 2
 offset_transform_enabled = true
 
@@ -321,6 +323,51 @@ offset_right = 155.0
 offset_bottom = 247.0
 grow_horizontal = 1
 grow_vertical = 1
+
+[node name="Sticker2" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers" unique_id=1441542407 instance=ExtResource("15_2700v")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 260.0
+offset_top = 191.0
+offset_right = 324.0
+offset_bottom = 255.0
+grow_horizontal = 1
+grow_vertical = 1
+item = ExtResource("16_66hsw")
+
+[node name="Sticker3" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers" unique_id=736444936 instance=ExtResource("15_2700v")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 84.0
+offset_top = 297.0
+offset_right = 148.0
+offset_bottom = 361.0
+grow_horizontal = 1
+grow_vertical = 1
+item = ExtResource("17_ww8vv")
+
+[node name="Sticker4" parent="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers" unique_id=2059229777 instance=ExtResource("15_2700v")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 251.0
+offset_top = 300.0
+offset_right = 315.0
+offset_bottom = 364.0
+grow_horizontal = 1
+grow_vertical = 1
+item = ExtResource("17_ww8vv")
 
 [node name="Arrow2" parent="Shop/ShopCanvas/Control/HBoxContainer" unique_id=1315038082 node_paths=PackedStringArray("container") instance=ExtResource("5_hy3pq")]
 layout_mode = 2
@@ -376,6 +423,7 @@ ufo_profile = ExtResource("22_mmnmt")
 
 [node name="Background" type="CanvasLayer" parent="Stage" unique_id=652184466]
 layer = -1
+visible = false
 
 [node name="TextureRect2" type="TextureRect" parent="Stage/Background" unique_id=1696225674]
 modulate = Color(0, 0, 0, 1)
@@ -472,6 +520,7 @@ stream = SubResource("AudioStreamRandomizer_2a0ah")
 max_polyphony = 3
 
 [node name="StageCanvas" type="CanvasLayer" parent="Stage" unique_id=1125312283 node_paths=PackedStringArray("time_label", "progress_bar", "menu", "menu_shade", "menu_button", "ui_chamber")]
+visible = false
 script = ExtResource("30_dlowu")
 time_label = NodePath("Control/TimeLabel")
 progress_bar = NodePath("Control/StageProgressBar")
@@ -570,8 +619,6 @@ grow_horizontal = 2
 theme_override_styles/background = SubResource("StyleBoxFlat_dlowu")
 theme_override_styles/fill = SubResource("StyleBoxFlat_8demq")
 max_value = 10.0
-value = 5.0
-allow_greater = true
 script = ExtResource("38_dlowu")
 
 [node name="MenuButton" parent="Stage/StageCanvas/Control" unique_id=915991918 instance=ExtResource("5_hy3pq")]
@@ -747,6 +794,7 @@ layout_mode = 2
 theme_override_constants/separation = 64
 
 [node name="TextureRect" type="TextureRect" parent="Stage/StageCanvas/Control/StageOutroAnim/Score/UfoScore2" unique_id=1438365041]
+modulate = Color(0.9661904, 0.18721053, 0.34170115, 1)
 layout_mode = 2
 texture = ExtResource("21_68wwg")
 
@@ -761,6 +809,7 @@ layout_mode = 2
 theme_override_constants/separation = 64
 
 [node name="TextureRect" type="TextureRect" parent="Stage/StageCanvas/Control/StageOutroAnim/Score/UfoScore3" unique_id=269155181]
+modulate = Color(0.23529412, 1, 0.2627451, 1)
 layout_mode = 2
 texture = ExtResource("21_68wwg")
 
@@ -840,7 +889,6 @@ script = ExtResource("19_2kyel")
 
 [node name="MainTheme" type="AudioStreamPlayer2D" parent="." unique_id=2052002203]
 stream = ExtResource("40_gnbld")
-volume_db = -80.0
 autoplay = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=690640400]
@@ -872,6 +920,7 @@ mouse_filter = 2
 [connection signal="state_change" from="Shop" to="." method="state_transition"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/Arrow1" to="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets" method="move_front"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers/Sticker" to="Shop" method="refresh_money"]
+[connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers/Sticker2" to="Shop" method="refresh_money"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/Arrow2" to="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets" method="move_behind"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/VBoxContainer/Ready" to="Shop" method="_on_button_ready"]
 [connection signal="pressed" from="Shop/ShopCanvas/Control/Back" to="Shop" method="_on_button_back"]
@@ -879,6 +928,7 @@ mouse_filter = 2
 [connection signal="timeout" from="Stage/Timer" to="Stage" method="_on_timer_timeout"]
 [connection signal="ammo_reset" from="Stage/Player" to="Stage" method="ammo_reset"]
 [connection signal="shoot_fired" from="Stage/Player" to="Stage" method="shoot_fired"]
+[connection signal="experience_gained" from="Stage/EntityManager/Particles" to="Stage" method="experience_gained"]
 [connection signal="pause" from="Stage/StageCanvas" to="Stage" method="_on_pause"]
 [connection signal="button_down" from="Stage/StageCanvas/Control/MenuButton" to="Stage/StageCanvas" method="_on_menu_button"]
 [connection signal="pressed" from="Stage/StageCanvas/Control/Menu/Resume" to="Stage/StageCanvas" method="_on_menu_button"]

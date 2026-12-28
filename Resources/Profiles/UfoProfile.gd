@@ -14,42 +14,41 @@ class_name UfoProfile
 @export var UFO_RADIUS: float 
 @export var UFO_EXPERIENCE: float 
 
-@export var normal: Dictionary ={
-	"size": 1, #multiplicador de tamaño
-	"radius": 24, #24 en un dibujo de 64x64
-	"movement" : "normal", #patron de movimiento
-	"hp" : 4, #dañoq ue aguanta
-	"experience" : 5, #particulas que suelta
-	"value" : 500, #valor individual de la nave
-	"velocity" : 122, #velocidad
-	"color" : "blue", #color 
-	"prob" : 1.0, #probabilidad de aparecer
-	"initial_position" : "normal", #patron de aparicion 
-	"type": "normal" #nombre del tipo
-}
-
-var small_one: Dictionary = {
-	"size": 0.5,
-	"radius" : 12,
-	"movement" : "side_to_side",
-	"hp" : 1,
-	"experience" : 1,
-	"velocity" : 244,
-	"color" : "red",
-	"prob" : 1.0,
-	"initial_position" : "",
-	"type": "normal"
-}
-
-var big_one: Dictionary = {
-	"size": 2,
-	"radius": 48,
-	"movement" : "normal",
-	"hp" : 3,
-	"experience" : 1,
-	"velocity" : 88,
-	"color" : "yellow",
-	"prob" : 1.0,
-	"initial_position" : "",
-	"type": "normal"
-}
+@export var UFOS: Array[Dictionary] = [
+	{	"type": "normal",
+		"size": 1.0,
+		"radius": 24,
+		"movement": "normal",
+		"hp": 3,
+		"experience": 10,
+		"value": 500,
+		"velocity": 122,
+		"color": Color.WHITE,
+		"prob": 1.0,
+		"initial_position": "default",
+	},
+	{	"type": "small_one",
+		"size": 0.8,
+		"radius": 16,
+		"movement": "sides",
+		"hp": 1,
+		"experience": 1,
+		"velocity": 244,
+		"value": 1000,
+		"color": Color.ORANGE_RED,
+		"prob": 0.3,
+		"initial_position": "sides",
+	},
+	{	"type": "big_one",
+		"size": 2,
+		"radius": 48,
+		"movement" : "normal",
+		"hp" : 6,
+		"experience" : 15,
+		"value" : 750, #valor individual de la nave 
+		"velocity" : 88,
+		"color" : Color.LAWN_GREEN,
+		"prob" : 0.15,
+		"initial_position" : "default"
+	}
+]

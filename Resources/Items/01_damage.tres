@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3 uid="uid://c8507p857p1hp"]
+
+[ext_resource type="Resource" uid="uid://dyta4aqu6t53i" path="res://Resources/Profiles/DataProfile.tres" id="1_swqa5"]
+[ext_resource type="Texture2D" uid="uid://dbep6abxjtcf5" path="res://Assets/AI ASSETS/dano.png" id="2_w4m2c"]
+[ext_resource type="Resource" uid="uid://cdlexgvh0uyf7" path="res://Resources/Profiles/PlayerProfile.tres" id="3_aqb2d"]
+[ext_resource type="Script" uid="uid://bwoy4lsb10lnj" path="res://Resources/Items/01_damage.gd" id="4_napyx"]
+[ext_resource type="Resource" uid="uid://cj71ctl71rr6b" path="res://Resources/Profiles/UfoProfile.tres" id="5_wt4rm"]
+
+[resource]
+script = ExtResource("4_napyx")
+name = "damage_test"
+description = "aumenta el daño en +1"
+icon = ExtResource("2_w4m2c")
+prices = Array[int]([500, 1000, 2000])
+player_profile = ExtResource("3_aqb2d")
+data_profile = ExtResource("1_swqa5")
+ufo_profile = ExtResource("5_wt4rm")
+metadata/_custom_type_script = "uid://bkxom5i8fmx26"

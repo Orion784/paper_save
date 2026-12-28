@@ -37,9 +37,9 @@ func _input(event: InputEvent) -> void:
 		shoot_fired.emit(global_position, stats.radius, damage_output(), ammo)
 		decrease_ammo()
 		Sfx.play()
-		recharge(0.5)
+		recharge(stats.shot_timer)
 		if is_ammo_empty():
-			recharge(1.5)
+			recharge(stats.shot_timer*2)
 			reset_ammo()
 
 func reset_ammo() -> void:
@@ -58,6 +58,7 @@ func is_charging() -> bool:
 func recharge(time: float) -> void:
 	$RechargeTimer.start(time)
 	update_recharge_bar(time)
+	print("current time: ", time)
 
 func update_recharge_bar(time : float) -> void:
 	$PlayerProgressBar.modulate = Color.ORANGE

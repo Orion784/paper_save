@@ -1,0 +1,17 @@
+[gd_resource type="Resource" format=3 uid="uid://bmr1ap3f0khrl"]
+
+[ext_resource type="Resource" uid="uid://dyta4aqu6t53i" path="res://Resources/Profiles/DataProfile.tres" id="1_jp7v4"]
+[ext_resource type="Texture2D" uid="uid://dvxhpdld6g1c6" path="res://Assets/AI ASSETS/recarga.png" id="2_aeq17"]
+[ext_resource type="Resource" uid="uid://cdlexgvh0uyf7" path="res://Resources/Profiles/PlayerProfile.tres" id="2_bwy0j"]
+[ext_resource type="Script" uid="uid://dcxhwdbfe2fbi" path="res://Resources/Items/01_reload.gd" id="3_aeq17"]
+[ext_resource type="Resource" uid="uid://cj71ctl71rr6b" path="res://Resources/Profiles/UfoProfile.tres" id="4_5gom6"]
+
+[resource]
+script = ExtResource("3_aeq17")
+name = "no se"
+description = "asda"
+icon = ExtResource("2_aeq17")
+prices = Array[int]([500, 1000, 2000])
+player_profile = ExtResource("2_bwy0j")
+data_profile = ExtResource("1_jp7v4")
+ufo_profile = ExtResource("4_5gom6")

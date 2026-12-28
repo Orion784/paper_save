@@ -4,4 +4,5 @@
 
 [resource]
 script = ExtResource("1_pdwmc")
+money = 10000
 metadata/_custom_type_script = "uid://28eyrwnmt0kt"

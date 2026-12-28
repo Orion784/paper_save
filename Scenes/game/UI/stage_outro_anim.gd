@@ -9,9 +9,9 @@ func build_stage_end(ufo_count: Dictionary, particle_count, data: DataProfile, u
 	visible = true
 	var total_money = 0
 	total_money += build_particle_score($Score/ParticlesScore/Label, particle_count)
-	total_money += build_score($Score/UfoScore1/Label,ufo_count["normal"],ufo_profile.normal["value"],1) #numeros magicos
-	total_money += build_score($Score/UfoScore2/Label,ufo_count["normal"],ufo_profile.normal["value"],2) #numeros magicos
-	total_money += build_score($Score/UfoScore3/Label,ufo_count["normal"],ufo_profile.normal["value"],3) #numeros magicos
+	total_money += build_score($Score/UfoScore1/Label,ufo_count["normal"],ufo_profile.UFOS[Enums.Ufos.NORMAL]["value"],1) #numeros magicos
+	total_money += build_score($Score/UfoScore2/Label,ufo_count["small_one"],ufo_profile.UFOS[Enums.Ufos.SMALL_ONE]["value"],2) #numeros magicos
+	total_money += build_score($Score/UfoScore3/Label,ufo_count["big_one"],ufo_profile.UFOS[Enums.Ufos.BIG_ONE]["value"],3) #numeros magicos
 	data.money += total_money
 	$Money/Money.text = str(data.money)  #como puedo sacar el puntaje de aqui? idk
 	pass

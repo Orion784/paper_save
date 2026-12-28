@@ -8,7 +8,9 @@ var paused: bool = true
 
 #Aca hay que poner todos los tipos de ufo, sino, salta error
 var ufo_death_count : Dictionary = {
-	"normal" = 0
+	"normal" = 0,
+	"small_one" = 0,
+	"big_one" =0
 }
 func clear_death_count() -> void:
 	for value in ufo_death_count:
@@ -51,7 +53,7 @@ var experience: PackedFloat32Array
 var size: PackedFloat32Array             # multiplicador visual (1.0, 1.5, 0.5...)
 var radius: PackedFloat32Array           # radio en píxeles para las distancias
 var movements: Array
-var colors: Array[String]
+var colors: PackedColorArray             # color fijo de los que no son "normal"
 var types: Array[String]
 #Datos de animación
 var phases: PackedFloat32Array
@@ -77,7 +79,7 @@ func spawn_ufo(ufo:Dictionary) -> bool:
 
 	var i: int = active_count # i = instancia en el ultimo espacio disponible
 
-	positions[i] = get_position(ufo["initial_position"])
+	positions[i] = get_initial_position(ufo["initial_position"])
 	# la dirección depende del lado por el que nace (get_angle)
 	velocities[i] = Vector2.from_angle(get_angle(ufo["initial_position"], positions[i])) * ufo["velocity"] * Enums.rand_float(1.0, 1.5)
 	# phases es solo la fase del péndulo (animación), independiente de la dirección
@@ -92,7 +94,7 @@ func spawn_ufo(ufo:Dictionary) -> bool:
 	stun_timers[i] = BIRTH_TIME   # quieto y vibrando mientras nace
 	size[i] = ufo["size"]         # escala de la imagen
 	radius[i] = ufo["radius"]     # bordes y disparos
-	experience[i] = ufo["experience"] #no hace nada
+	experience[i] = ufo["experience"] #particulas que suelta
 	movements[i] = ufo["movement"] #para update movement
 	colors[i] = ufo["color"]
 	types[i] = ufo["type"]
@@ -112,26 +114,36 @@ func _process(delta: float) -> void:
 		update_spawns(delta)
 	sync_multimesh()
 
-func get_position(cosa : String) -> Vector2:
-	var choice: int = randi_range(1, 3)
-	match choice:
-		1: return Vector2(randf_range(-240, -40), randf_range(-240,625))
-		2: return Vector2(randf_range(1280+40, 1280 + 240 ), randf_range(-240,625))
-		_: return Vector2(randf_range(0,1280), randf_range(-240,-40))
+func get_initial_position(choice : String) -> Vector2:
+	if choice == "default":
+		var n: int = randi_range(1, 3)
+		match n:
+			1: return Vector2(randf_range(-240, -40), randf_range(-240,625))
+			2: return Vector2(randf_range(1280+40, 1280 + 240 ), randf_range(-240,625))
+			_: return Vector2(randf_range(0,1280), randf_range(-240,-40))
+	if choice == "sides":
+		return Vector2([-240, 1280+40].pick_random(), randf_range(-240,625))
+	return Vector2(0,0)
 
 # Devuelve el ángulo (radianes) de la dirección inicial.
 # Deduce el lado de nacimiento por la posición y apunta hacia el interior
 # de la pantalla con una dispersión de ±SPAWN_SPREAD.
-func get_angle(cosa: String, posicion : Vector2 ) -> float:
-	var base: float
-	if posicion.x < 0.0:
-		base = 0.0            # nació a la izquierda -> apunta a la derecha
-	elif posicion.x > play_area.end.x:
-		base = PI             # nació a la derecha -> apunta a la izquierda
-	else:
-		base = PI / 2.0       # nació arriba -> apunta hacia abajo (en Godot +Y es abajo)
-	return base + randf_range(-SPAWN_SPREAD, SPAWN_SPREAD)
+func get_angle(choice: String, posicion: Vector2) -> float:
+	if choice == "default":
+		var base: float
+		if posicion.x < 0.0:
+			base = 0.0          # izquierda -> apunta a la derecha
+		elif posicion.x > play_area.end.x:
+			base = PI           # derecha -> apunta a la izquierda
+		else:
+			base = PI / 2.0     # arriba -> apunta hacia abajo
+		return base + randf_range(-SPAWN_SPREAD, SPAWN_SPREAD)
 
+	if choice == "sides":
+		var base: float = 0.0 if posicion.x < 0.0 else PI
+		return base + randf_range(-PI / 4.0, PI / 4.0)
+
+	return 0.0
 func init_pool() -> bool:
 	#Le damos tamaño a los arreglos
 	positions.resize(stats.MAX_UFOS)
@@ -157,6 +169,7 @@ func init_pool() -> bool:
 func setup_multimesh() -> void:
 	# El color plano necesita datos personalizados para el shader
 	multimesh.instance_count = 0          # necesario antes de cambiar el formato
+	multimesh.use_colors = true
 	multimesh.use_custom_data = true
 	multimesh.instance_count = stats.MAX_UFOS
 	multimesh.visible_instance_count = 0
@@ -164,7 +177,11 @@ func setup_multimesh() -> void:
 
 func initial_spawn() -> void: #este esta muy bien
 	for i in stats.MAX_INITIAL_UFOS:
-		spawn_ufo(stats.normal)
+		spawn_ufo(stats.UFOS[Enums.Ufos.NORMAL])
+
+func milestone_spawn() -> void: #este esta muy bien
+	for i in stats.MAX_INITIAL_UFOS/3:
+		spawn_ufo(stats.UFOS[Enums.Ufos.NORMAL])
 
 func update_movement(delta: float) -> void:
 	for i in range(active_count - 1, -1, -1):
@@ -186,7 +203,7 @@ func update_movement(delta: float) -> void:
 		# Solo se invierte la velocidad cuando el UFO está fuera del borde
 		# Y se está alejando de la zona de juego.
 		match movements[i]:
-			"side_to_side":
+			"sides":
 				# X libre, solo rebota arriba y abajo
 				if pos.y < min_y and vel.y < 0.0:
 					vel.y = -vel.y
@@ -229,9 +246,9 @@ func update_pendulum_boost(delta: float) -> void:
 func update_spawns(_delta) -> void:
 	timer -= _delta
 	if timer < 0 :
-		if active_count < (stats.MAX_INITIAL_UFOS * 2) and Enums.rand_float(0,1) < stats.SPAWN_RATE:
-			for i in stats.SPAWN_PACK:
-				spawn_ufo(stats.normal)
+		for ufo in stats.UFOS:
+			if randf_range(0.0,1.0) <= ufo["prob"]:
+				spawn_ufo(ufo)
 		timer = stats.SPAWN_TIMER
 
 func update_flash(delta: float) -> void:
@@ -313,9 +330,12 @@ func sync_multimesh() -> void:
 		var xform := Transform2D(angle, Vector2(1, -1) * diminish, 0.0, draw_pos)
 		multimesh.set_instance_transform_2d(i, xform)
 
-		#envia datos para el shader: daño (0 = vida llena, 1 = sin vida), destello y desvanecido
+		#envia datos para el shader: daño (0 = vida llena, 1 = sin vida), destello, desvanecido y color fijo
 		var damage_ratio: float = 1.0 - clampf(float(health[i]) / maxf(max_health[i], 1.0), 0.0, 1.0)
-		multimesh.set_instance_custom_data(i, Color(damage_ratio, flash_progress, fade_progress, 0.0))
+		var color_fijo: bool = types[i] != "normal"
+		# los "normal" mandan blanco: su color lo calcula el shader según el daño
+		multimesh.set_instance_color(i, colors[i] if color_fijo else Color.WHITE)
+		multimesh.set_instance_custom_data(i, Color(damage_ratio, flash_progress, fade_progress, 1.0 if color_fijo else 0.0))
 
 	multimesh.visible_instance_count = active_count
 

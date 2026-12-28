@@ -6,11 +6,15 @@ uniform sampler2D contorno : filter_nearest;
 varying float valor;
 varying float flash;
 varying float fade;
+varying float usa_color_fijo;
+varying vec3 color_instancia;
 
 void vertex() {
 	valor = INSTANCE_CUSTOM.r * 100.0;   // porcentaje de daño
 	flash = INSTANCE_CUSTOM.g;
 	fade = INSTANCE_CUSTOM.b;
+	usa_color_fijo = INSTANCE_CUSTOM.a;  // 1.0 = no es "normal"
+	color_instancia = COLOR.rgb;         // acá llega el color de la instancia
 }
 
 void fragment() {
@@ -20,7 +24,9 @@ void fragment() {
 	vec3 rojo     = vec3(0.88, 0.18, 0.18); // rojo vivo
 
 	vec3 color;
-	if (valor <= 25.0) {
+	if (usa_color_fijo > 0.5) {
+		color = color_instancia;
+	} else if (valor <= 25.0) {
 		color = mix(azul, verde, valor / 25.0);
 	} else if (valor <= 50.0) {
 		color = mix(verde, amarillo, (valor - 25.0) / 25.0);

@@ -3,7 +3,7 @@ extends Node2D
 class_name Stage
 signal state_change(GameState)
 
-const DURACION_STAGE_TEMPORAL_ARREGLAR : int = 15
+const DURACION_STAGE_TEMPORAL_ARREGLAR : int = 30
 #Elementos
 @export var player : Player
 @export var entity_manager : EntityManager
@@ -12,6 +12,9 @@ const DURACION_STAGE_TEMPORAL_ARREGLAR : int = 15
 
 @export var data : DataProfile
 @export var ufo_profile : UfoProfile
+
+var goal1 : bool = false
+var goal2 : bool = false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -35,11 +38,14 @@ func dispose():
 	entity_manager.clear_death_count()
 	particles.clear_particles()
 	particles.clear_death_count()
+	reset_goals()
 	$Timer.stop()
 	$"../CanvasLayer/Sprite2D".visible = true #esto es el mouse???
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	pass
 
+
+################## flujo principal
 func intro_stage() -> void:
 	visible = true
 	$Background.visible = true
@@ -50,7 +56,7 @@ func intro_stage() -> void:
 	player.reset_ammo()
 	entity_manager.paused = false
 	particles.paused = false
-	stage_canvas.init()
+	stage_canvas.init(data.niveles[data.nivel_actual])
 	$StageCanvas/Control/StageStartAnim.play()
 	entity_manager.initial_spawn()
 	
@@ -95,7 +101,10 @@ func _on_pause() -> void:
 		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 	pass # Replace with function body.
 
-####
+func milestone_reached() -> void:
+	entity_manager.milestone_spawn()
+	pass
+################### arma UI
 
 func shoot_fired(center:Vector2, radius : float, damage: float, ammo:int) -> void:
 	entity_manager.apply_shoot(center,radius,damage)
@@ -107,14 +116,22 @@ func ammo_reset() -> void:
 	stage_canvas.reset_ammo()
 	pass # Replace with function body.
 
-####
+################### UI
 func on_button_retry() -> void:
 	state_change.emit(Enums.GameState.STAGE)
 	pass # Replace with function body.
 func on_button_shop() -> void:
 	state_change.emit(Enums.GameState.SHOP)
-func experience_gained(amount: float) -> void:
+func experience_gained(amount: int) -> void:
 	stage_canvas.fill_progress_bar(amount)
+	if stage_canvas.get_progress_bar_value() > (data.niveles[data.nivel_actual] / 3.0) and goal1 == false:
+		goal1 = true
+		print("MILESTONE UNOO")
+		milestone_reached()
+	if stage_canvas.get_progress_bar_value() > (data.niveles[data.nivel_actual]/3.0*2) and goal2 == false:
+		goal2 = true
+		print("milestone doooosww")
+		milestone_reached()
 	pass # Replace with function body.
 func hover_on_experience() -> void :
 	particles.check_particles(
@@ -124,4 +141,9 @@ func hover_on_experience() -> void :
 
 func set_money(value : int) -> void:
 	data.money = value
+	pass
+
+func reset_goals() -> void:
+	goal1 = false
+	goal2 = false
 	pass

@@ -23,7 +23,7 @@ func _on_button_down() -> void:
 
 
 func manage_sticker() -> void:
-	match item.lv:
+	match item.current_level:
 		0: 
 			$TextureRect4.visible = true
 		1: 
