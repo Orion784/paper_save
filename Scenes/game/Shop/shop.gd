@@ -5,6 +5,11 @@ signal state_change(GameState)
 
 @export var data : DataProfile
 
+var dialogo_pendiente : bool = true
+signal dialogo_terminado
+signal reproducir_dialogo
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	dispose()
@@ -18,6 +23,9 @@ func _process(_delta: float) -> void:
 func init():
 	$ShopCanvas.visible = true
 	refresh_money()
+	if dialogo_pendiente:
+		reproducir_dialogo.emit()
+		await dialogo_terminado
 	pass
 	
 func dispose():

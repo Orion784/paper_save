@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="DialogScript" format=3 uid="uid://cdf0yrrct742f"]
+
+[ext_resource type="Script" uid="uid://dq0cf1rc4jh7b" path="res://Resources/gds/Dialog.gd" id="1_er8rg"]
+[ext_resource type="Script" uid="uid://dlp2mrgi0pr41" path="res://Resources/gds/DialogScript.gd" id="2_8mwos"]
+
+[sub_resource type="Resource" id="Resource_0tpvy"]
+script = ExtResource("1_er8rg")
+side = "left"
+who = "sussy"
+text = "hola"
+metadata/_custom_type_script = "uid://dq0cf1rc4jh7b"
+
+[sub_resource type="Resource" id="Resource_iim2f"]
+script = ExtResource("1_er8rg")
+side = "right"
+who = "bobby"
+text = "adios"
+metadata/_custom_type_script = "uid://dq0cf1rc4jh7b"
+
+[resource]
+script = ExtResource("2_8mwos")
+text_lines = Array[ExtResource("1_er8rg")]([SubResource("Resource_0tpvy"), SubResource("Resource_iim2f")])
+metadata/_custom_type_script = "uid://dlp2mrgi0pr41"

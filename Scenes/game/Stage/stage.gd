@@ -3,6 +3,10 @@ extends Node2D
 class_name Stage
 signal state_change(GameState)
 
+var dialogo_pendiente : bool = false
+signal dialogo_terminado
+signal reproducir_dialogo
+
 const DURACION_STAGE_TEMPORAL_ARREGLAR : int = 30
 #Elementos
 @export var player : Player
@@ -57,12 +61,16 @@ func intro_stage() -> void:
 	entity_manager.paused = false
 	particles.paused = false
 	stage_canvas.init(data.niveles[data.nivel_actual])
+	
+	if dialogo_pendiente:
+		reproducir_dialogo.emit()
+		await dialogo_terminado
+
 	$StageCanvas/Control/StageStartAnim.play()
 	entity_manager.initial_spawn()
-	
 	$"../CanvasLayer/Sprite2D".visible = false #mouse otra vez
 	Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
-
+	
 func start_stage() -> void:
 	$Timer.start(DURACION_STAGE_TEMPORAL_ARREGLAR)
 	player.can_shoot = true

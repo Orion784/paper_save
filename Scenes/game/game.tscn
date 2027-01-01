@@ -54,6 +54,9 @@
 [ext_resource type="Texture2D" uid="uid://c6p5c72x5yebt" path="res://Assets/cursor_paper_32.png" id="41_k5vhh"]
 [ext_resource type="Script" uid="uid://djwoi1h5r5vxx" path="res://Scenes/game/MOUSE TEMPORAL BORRAR.gd" id="42_vewj5"]
 [ext_resource type="Shader" uid="uid://cbnfk4i33b5rj" path="res://PORONGA ELIMINAR.gdshader" id="43_2o5js"]
+[ext_resource type="Script" uid="uid://cnflxs60k8hax" path="res://Scenes/game/UI/Cutscene/cutscene.gd" id="55_pxrro"]
+[ext_resource type="Resource" uid="uid://cdf0yrrct742f" path="res://Resources/Dialogs/dialogo1xd.tres" id="56_0tpvy"]
+[ext_resource type="Texture2D" uid="uid://dbep6abxjtcf5" path="res://Assets/AI ASSETS/dano.png" id="56_iim2f"]
 
 [sub_resource type="Shader" id="Shader_5a7di"]
 code = "shader_type canvas_item;
@@ -145,7 +148,7 @@ shader_parameter/mask_strength = 0.3
 
 [node name="Game" type="Node2D" unique_id=1666873034 node_paths=PackedStringArray("state_node")]
 script = ExtResource("1_2700v")
-opening_state = 1
+opening_state = 2
 state_node = [NodePath("MainMenu"), NodePath("Shop"), NodePath("Stage")]
 
 [node name="Data" type="Node2D" parent="." unique_id=1750733494]
@@ -268,6 +271,8 @@ script = ExtResource("10_gnbld")
 data = ExtResource("11_rmb0i")
 
 [node name="ShopCanvas" type="CanvasLayer" parent="Shop" unique_id=426446954]
+layer = -1
+visible = false
 
 [node name="Control" type="Control" parent="Shop/ShopCanvas" unique_id=831682384]
 layout_mode = 3
@@ -587,7 +592,6 @@ stream = SubResource("AudioStreamRandomizer_2a0ah")
 max_polyphony = 3
 
 [node name="StageCanvas" type="CanvasLayer" parent="Stage" unique_id=1125312283 node_paths=PackedStringArray("time_label", "progress_bar", "menu", "menu_shade", "menu_button", "ui_chamber")]
-visible = false
 script = ExtResource("30_dlowu")
 time_label = NodePath("Control/TimeLabel")
 progress_bar = NodePath("Control/StageProgressBar")
@@ -941,8 +945,8 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("13_ii7ab")
-duration_in = 1.0
-duration_out = 0.8
+duration_in = 0.5
+duration_out = 0.5
 await_time = 0.5
 
 [node name="bloqueador xd" type="ColorRect" parent="Transition" unique_id=1318035115]
@@ -981,9 +985,61 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
+[node name="Cutscene" type="Control" parent="." unique_id=1473159233 node_paths=PackedStringArray("left_chara", "right_chara", "texto")]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("55_pxrro")
+left_chara = NodePath("LeftChara")
+right_chara = NodePath("RightChara")
+texto = NodePath("RichTextLabel")
+sussy = ExtResource("6_klkrs")
+bobby = ExtResource("56_iim2f")
+script_prueba = ExtResource("56_0tpvy")
+
+[node name="bloqueadorxd" type="TextureRect" parent="Cutscene" unique_id=1660109252]
+modulate = Color(0, 0, 0, 0.41568628)
+layout_mode = 1
+offset_right = 1376.0
+offset_bottom = 768.0
+texture = ExtResource("19_btxna")
+
+[node name="LeftChara" type="TextureRect" parent="Cutscene" unique_id=1157521820]
+layout_mode = 0
+offset_left = -82.0
+offset_top = 95.0
+offset_right = 2978.0
+offset_bottom = 4175.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_klkrs")
+flip_h = true
+
+[node name="RightChara" type="TextureRect" parent="Cutscene" unique_id=181598914]
+layout_mode = 0
+offset_left = 799.0
+offset_top = 94.999985
+offset_right = 3859.0
+offset_bottom = 4175.0
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("6_klkrs")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Cutscene" unique_id=1700722128]
+layout_mode = 0
+offset_left = 504.0
+offset_top = 312.0
+offset_right = 866.0
+offset_bottom = 442.0
+theme_override_font_sizes/normal_font_size = 48
+text = "que viva el rock
+"
+
 [connection signal="state_change" from="MainMenu" to="." method="state_transition"]
 [connection signal="button_down" from="MainMenu/MenuCanvas/Control/Buttons/Play" to="MainMenu" method="_on_button_play"]
 [connection signal="button_down" from="MainMenu/MenuCanvas/Control/Buttons/Quit" to="MainMenu" method="_on_button_quit"]
+[connection signal="reproducir_dialogo" from="Shop" to="." method="reproducir_dialogo"]
 [connection signal="state_change" from="Shop" to="." method="state_transition"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/Arrow1" to="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets" method="move_front"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets/Sheet0/Stickers/Sticker" to="Shop" method="refresh_money"]
@@ -993,6 +1049,7 @@ mouse_filter = 2
 [connection signal="button_down" from="Shop/ShopCanvas/Control/HBoxContainer/Arrow2" to="Shop/ShopCanvas/Control/HBoxContainer/StickerSheets" method="move_behind"]
 [connection signal="button_down" from="Shop/ShopCanvas/Control/VBoxContainer/Ready" to="Shop" method="_on_button_ready"]
 [connection signal="pressed" from="Shop/ShopCanvas/Control/Back" to="Shop" method="_on_button_back"]
+[connection signal="reproducir_dialogo" from="Stage" to="." method="reproducir_dialogo"]
 [connection signal="state_change" from="Stage" to="." method="state_transition"]
 [connection signal="timeout" from="Stage/Timer" to="Stage" method="_on_timer_timeout"]
 [connection signal="ammo_reset" from="Stage/Player" to="Stage" method="ammo_reset"]
@@ -1007,3 +1064,4 @@ mouse_filter = 2
 [connection signal="pressed" from="Stage/StageCanvas/Control/StageOutroAnim/Play" to="Stage" method="on_button_retry"]
 [connection signal="pressed" from="Stage/StageCanvas/Control/StageOutroAnim/Shop" to="Stage" method="on_button_shop"]
 [connection signal="finished" from="MainTheme" to="." method="_on_main_theme_finished"]
+[connection signal="dialogo_terminado" from="Cutscene" to="Stage" method="funcionquehacefuncionartodo"]

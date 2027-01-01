@@ -42,3 +42,9 @@ func start()->void:
 func _on_main_theme_finished() -> void:
 	$MainTheme.play()
 	pass # Replace with function body.
+
+func reproducir_dialogo() -> void:
+	$Cutscene.iniciar()
+	await $Cutscene.dialogo_terminado
+	$Stage.dialogo_terminado.emit()
+	$Shop.dialogo_terminado.emit()
